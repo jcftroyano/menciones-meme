@@ -30,9 +30,9 @@ def main():
         except Exception as e:
             err += 1
             print("error", e, flush=True)
-            if err > 8:
+            if err > 30:
                 break
-            time.sleep(5 * err); continue
+            time.sleep(min(60, 5 * err)); continue
         if not data:
             break
         for d in data:
