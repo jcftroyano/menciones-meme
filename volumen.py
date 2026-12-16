@@ -28,7 +28,7 @@ VERSION = "v1_00"
 OUT = Path(__file__).resolve().parent / "datos" / "volumen"
 RVOL_MIN, FRESCO_D, RET_MIN, SUBIDA_20, MIN_DOLAR, P_MIN, P_MAX = 3.0, 20, 0.05, 0.5, 1e6, 1.0, 100.0
 COSTE = 0.004
-HORIZ = {"d1": 1, "d5": 5, "d20": 20}
+HORIZ = {"d1": 1, "d5": 5, "d20": 20, "d60": 60}
 INICIO_FORWARD = "2026-10-16"   # regla de Juan: 2 últimos meses aparte
 
 
@@ -133,7 +133,7 @@ def rentabilidades(sen, p, spy):
 def resumen(sen, titulo):
     lin = [f"## {titulo}", "",
            "Neto vs universo = (rent. - media de todas las acciones líquidas ese día, mismas entradas/salidas) x signo - 0,4 %.",
-           "Neto vs SPY igual pero restando SPY. t sobre la media diaria (señales del mismo día agrupadas).", "",
+           "Neto vs SPY igual pero restando SPY. t de Newey-West (lag = horizonte) sobre la media diaria (señales del mismo día agrupadas).", "",
            "| tipo | periodo | horizonte | señales | días | neto vs universo | mediana | aciertos | t | neto vs SPY | t SPY |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
     sen = sen.copy()
@@ -145,9 +145,19 @@ def resumen(sen, titulo):
                 d = sen[(sen.tipo == tipo) & (sen.periodo == per)].dropna(subset=[f"ret_{h}"])
                 if d.empty:
                     continue
-                def tstat(x):
-                    dia = x.groupby(d["fecha"]).mean()
-                    return dia, (dia.mean() / (dia.std(ddof=1) / np.sqrt(len(dia))) if len(dia) > 2 else np.nan)
+                def tstat(x, lag=HORIZ[h]):
+                    """t de Newey-West sobre la serie diaria (señales del mismo día agrupadas);
+                    lag = horizonte en sesiones, porque las ventanas de días cercanos se solapan."""
+                    dia = x.groupby(d["fecha"]).mean().sort_index()
+                    n = len(dia)
+                    if n < 3:
+                        return dia, np.nan
+                    e = (dia - dia.mean()).values
+                    L = min(lag, n - 1)
+                    v = e @ e / n
+                    for k in range(1, L + 1):
+                        v += 2 * (1 - k / (L + 1)) * (e[k:] @ e[:-k]) / n
+                    return dia, dia.mean() / np.sqrt(max(v, 1e-18) / n)
                 x = signo * (d[f"ret_{h}"] - d[f"base_{h}"]) - COSTE
                 xs = signo * (d[f"ret_{h}"] - d[f"spy_{h}"]) - COSTE
                 dia, t = tstat(x)
