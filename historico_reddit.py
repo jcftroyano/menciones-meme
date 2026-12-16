@@ -25,7 +25,7 @@ def _buscar(sesion, tipo, sub, campo, texto, desde, hasta, max_pag=300):
             r = sesion.get(API.format(tipo=tipo), params=params, timeout=60)
         except Exception as e:
             print(f"  error red {tipo} {sub} {texto}: {e}", flush=True); time.sleep(5); n += 1; continue
-        if r.status_code in (429, 422) and reintentos < 4:
+        if r.status_code in (429, 422) and reintentos < 2:
             reintentos += 1; time.sleep(10 * reintentos); continue
         reintentos = 0
         if r.status_code != 200:
@@ -58,6 +58,8 @@ def main():
     ap.add_argument("--desde", required=True)
     ap.add_argument("--hasta", required=True)
     ap.add_argument("--subs", default=SUBS)
+    ap.add_argument("--subs_comentarios", default="Shortsqueeze,pennystocks,smallstreetbets,wallstreetbetsELITE",
+                    help="la búsqueda en comentarios de subs grandes da timeout en Arctic Shift; solo en estos")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     s = requests.Session(); s.headers["User-Agent"] = "menciones-meme-historico/1.0"
@@ -67,7 +69,10 @@ def main():
         pat = re.compile(r"(?<![A-Za-z0-9])\$?(" + "|".join(re.escape(x) for x in terminos) + r")(?![A-Za-z0-9])", re.I)
         vistos, filas = set(), []
         for sub in a.subs.split(","):
-            for tipo, campos in (("posts", ("query",)), ("comments", ("body",))):
+            pares = [("posts", ("title", "selftext"))]
+            if sub in a.subs_comentarios.split(","):
+                pares.append(("comments", ("body",)))
+            for tipo, campos in pares:
                 for campo in campos:
                     for term in terminos:
                         for d in buscar(s, tipo, sub, campo, term, ts(a.desde), ts(a.hasta)):
