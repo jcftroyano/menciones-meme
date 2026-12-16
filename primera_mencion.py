@@ -35,7 +35,7 @@ def menciones(universo):
     for f in sorted(glob.glob(str(Path(__file__).resolve().parent / "datos" / "reddit" / "*.csv.gz"))):
         sub = Path(f).name.split("_")[0]
         d = pd.read_csv(f, keep_default_na=False, na_values=[""])
-        for cu, ti, tx in zip(d.created_utc, d.title.astype(str), d.selftext.astype(str)):
+        for cu, ti, tx in zip(d.created_utc, d.title.fillna("").astype(str), d.selftext.fillna("").astype(str)):
             texto = ti + " " + tx
             ts = {m.upper() for m in RE_CASH.findall(texto)} | {m for m in RE_MAY.findall(texto) if m not in COMUNES}
             fecha = dt.datetime.fromtimestamp(int(cu), dt.timezone.utc).astimezone(NY).date()
