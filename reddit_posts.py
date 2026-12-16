@@ -45,14 +45,20 @@ def main():
             nuevo = after + 1
         after = nuevo
         n = sum(len(v) for v in filas.values())
+        if n % 20000 < 100:
+            guardar(sub, filas)  # guardado parcial por si se corta por tiempo
         if n % 5000 < 100:
             print(dt.datetime.fromtimestamp(after, dt.timezone.utc).date(), n, f"{time.time() - t0:.0f}s", flush=True)
         time.sleep(0.3)
+    guardar(sub, filas)
+
+
+def guardar(sub, filas):
     for y, f in filas.items():
         with gzip.open(OUT / f"{sub}_{y}.csv.gz", "wt", newline="", encoding="utf-8") as g:
             w = csv.writer(g); w.writerow(["id", "created_utc", "title", "selftext", "score", "num_comments", "author"])
             w.writerows(f)
-        print(sub, y, len(f), flush=True)
+        print("guardado", sub, y, len(f), flush=True)
 
 
 if __name__ == "__main__":
