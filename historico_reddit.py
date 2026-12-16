@@ -16,8 +16,8 @@ def ts(s):
     return int(dt.datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp())
 
 
-def buscar(sesion, tipo, sub, campo, texto, desde, hasta, max_pag=300):
-    after, n = desde, 0
+def _buscar(sesion, tipo, sub, campo, texto, desde, hasta, max_pag=300):
+    after, n, reintentos = desde, 0, 0
     while n < max_pag:
         params = {"subreddit": sub, campo: texto, "after": after, "before": hasta,
                   "limit": 100, "sort": "asc"}
@@ -25,8 +25,9 @@ def buscar(sesion, tipo, sub, campo, texto, desde, hasta, max_pag=300):
             r = sesion.get(API.format(tipo=tipo), params=params, timeout=60)
         except Exception as e:
             print(f"  error red {tipo} {sub} {texto}: {e}", flush=True); time.sleep(5); n += 1; continue
-        if r.status_code == 429:
-            time.sleep(10); continue
+        if r.status_code in (429, 422) and reintentos < 4:
+            reintentos += 1; time.sleep(10 * reintentos); continue
+        reintentos = 0
         if r.status_code != 200:
             print(f"  HTTP {r.status_code} {tipo} {sub} {texto}: {r.text[:200]}", flush=True)
             return
@@ -40,6 +41,14 @@ def buscar(sesion, tipo, sub, campo, texto, desde, hasta, max_pag=300):
             return
         after, n = nuevo, n + 1
         time.sleep(0.4)
+
+
+def buscar(sesion, tipo, sub, campo, texto, desde, hasta):
+    """Ventanas de 1 día: la búsqueda de texto de Arctic Shift da timeout con rangos largos."""
+    t = desde
+    while t < hasta:
+        yield from _buscar(sesion, tipo, sub, campo, texto, t, min(t + 86400, hasta))
+        t += 86400
 
 
 def main():
