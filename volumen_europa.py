@@ -41,6 +41,8 @@ def universo_pais(region, suf):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--diario":
+        return diario()
     inicio = sys.argv[1] if len(sys.argv) > 1 else "2020-01-01"
     ref = yf.download("EXSA.DE", start="2019-10-01", interval="1d", auto_adjust=True, progress=False)
     ref = pd.DataFrame({"Open": ref["Open"].squeeze(), "Close": ref["Close"].squeeze()})
@@ -83,3 +85,45 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def diario():
+    """Registro en papel (desde 16-dic-2026): señales del último día por país; rellena rentabilidades."""
+    f = OUT / "europa_diario.csv"
+    hist = pd.read_csv(f, keep_default_na=False, na_values=[""]) if f.exists() else pd.DataFrame()
+    ref = yf.download("EXSA.DE", period="6mo", interval="1d", auto_adjust=True, progress=False)
+    ref = pd.DataFrame({"Open": ref["Open"].squeeze(), "Close": ref["Close"].squeeze()})
+    nuevas_todas, act = [], []
+    for region, suf in PAISES.items():
+        u = universo_pais(region, suf)
+        if len(u) < 20:
+            continue
+        p = V.descargar(sorted(u), "6mo")
+        ok = p["Close"].notna().sum(axis=1) > 0.2 * p["Close"].shape[1]
+        for k in p:
+            p[k] = p[k].loc[ok]
+        fx = pd.Series({s: FX.get(u.get(s, "EUR"), np.nan) for s in p["Close"].columns}).dropna()
+        for k in ("Open", "High", "Low", "Close"):
+            p[k] = p[k][fx.index] * fx
+        p["Volume"] = p["Volume"][fx.index]
+        sen = V.senales(p)
+        r = ref.reindex(p["Close"].index).ffill()
+        if len(sen):
+            ult = sen.fecha.max()
+            nuevas = sen[sen.fecha == ult].assign(pais=region)
+            nuevas_todas.append(nuevas)
+        previas = hist[hist.get("pais", pd.Series(dtype=str)) == region] if len(hist) else pd.DataFrame()
+        if len(previas):
+            cols = [c for c in previas.columns if c.startswith(("ret_", "spy_", "base_", "entrada"))]
+            prev_vals = previas[cols].apply(pd.to_numeric, errors="coerce")
+            nuevo = V.rentabilidades(previas[[c for c in previas.columns if c not in cols]], p, r)
+            for c in cols:
+                nuevo[c] = nuevo[c].fillna(prev_vals[c].values)
+            act.append(nuevo)
+        if len(sen):
+            act.append(V.rentabilidades(nuevas_todas[-1], p, r))
+    todo = pd.concat(act, ignore_index=True) if act else hist
+    todo = todo.drop_duplicates(["fecha", "tipo", "ticker"], keep="first")
+    todo.to_csv(f, index=False)
+    (OUT / "europa_diario_resumen.md").write_text(V.resumen(todo, "Europa en papel desde 16-dic-2026"), encoding="utf-8")
+    print("filas", len(todo))

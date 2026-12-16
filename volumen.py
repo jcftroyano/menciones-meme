@@ -28,6 +28,7 @@ VERSION = "v1_00"
 OUT = Path(__file__).resolve().parent / "datos" / "volumen"
 RVOL_MIN, FRESCO_D, RET_MIN, SUBIDA_20, MIN_DOLAR, P_MIN, P_MAX = 3.0, 20, 0.05, 0.5, 1e6, 1.0, 100.0
 COSTE = 0.004
+PRESTAMO_CORTO_PICO = 0.25   # préstamo estimado 25 % anual (small caps que acaban de subir con volumen)
 HORIZ = {"d1": 1, "d5": 5, "d20": 20, "d60": 60}
 INICIO_FORWARD = "2026-10-16"   # regla de Juan: 2 últimos meses aparte
 
@@ -89,6 +90,9 @@ def senales(p):
     tipos = {"COMPRA": base & fresco & (ret >= RET_MIN),
              "VENTA_CAIDA": base & fresco & (ret <= -RET_MIN),
              "VENTA_CLIMAX": base & (sub20 >= SUBIDA_20) & (pos <= 0.5)}
+    # CORTO_PICO (Juan 16-dic-2026, fijada ese día y sin tocar): mismas condiciones que COMPRA pero en corto.
+    # Hipótesis surgida al ver que COMPRA pierde en EE. UU. y Europa: solo se valida en el registro en papel.
+    tipos["CORTO_PICO"] = tipos["COMPRA"]
     filas = []
     for tipo, m in tipos.items():
         st = m.stack()
@@ -132,13 +136,13 @@ def rentabilidades(sen, p, spy):
 
 def resumen(sen, titulo):
     lin = [f"## {titulo}", "",
-           "Neto vs universo = (rent. - media de todas las acciones líquidas ese día, mismas entradas/salidas) x signo - 0,4 %.",
+           "Neto vs universo = (rent. - media de todas las acciones líquidas ese día, mismas entradas/salidas) x signo - 0,4 % (CORTO_PICO además - préstamo 25 % anual).",
            "Neto vs SPY igual pero restando SPY. t de Newey-West (lag = horizonte) sobre la media diaria (señales del mismo día agrupadas).", "",
            "| tipo | periodo | horizonte | señales | días | neto vs universo | mediana | aciertos | t | neto vs SPY | t SPY |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
     sen = sen.copy()
     sen["periodo"] = np.where(sen["fecha"] >= INICIO_FORWARD, "forward", "IS " + sen["fecha"].str[:4])
-    for tipo in ("COMPRA", "VENTA_CAIDA", "VENTA_CLIMAX"):
+    for tipo in ("COMPRA", "VENTA_CAIDA", "VENTA_CLIMAX", "CORTO_PICO"):
         signo = 1 if tipo == "COMPRA" else -1
         for per in sorted(sen["periodo"].unique(), key=lambda x: (x == "forward", x)):
             for h in HORIZ:
@@ -158,8 +162,9 @@ def resumen(sen, titulo):
                     for k in range(1, L + 1):
                         v += 2 * (1 - k / (L + 1)) * (e[k:] @ e[:-k]) / n
                     return dia, dia.mean() / np.sqrt(max(v, 1e-18) / n)
-                x = signo * (d[f"ret_{h}"] - d[f"base_{h}"]) - COSTE
-                xs = signo * (d[f"ret_{h}"] - d[f"spy_{h}"]) - COSTE
+                prest = PRESTAMO_CORTO_PICO * HORIZ[h] / 252 if tipo == "CORTO_PICO" else 0.0
+                x = signo * (d[f"ret_{h}"] - d[f"base_{h}"]) - COSTE - prest
+                xs = signo * (d[f"ret_{h}"] - d[f"spy_{h}"]) - COSTE - prest
                 dia, t = tstat(x)
                 _, ts = tstat(xs)
                 lin.append(f"| {tipo} | {per} | {h} | {len(x)} | {len(dia)} | {x.mean():+.2%} | {x.median():+.2%} | {(x > 0).mean():.0%} | {t:+.2f} | {xs.mean():+.2%} | {ts:+.2f} |")
