@@ -83,9 +83,6 @@ def main():
     print(txt)
 
 
-if __name__ == "__main__":
-    main()
-
 
 def diario():
     """Registro en papel (desde 16-dic-2026): señales del último día por país; rellena rentabilidades."""
@@ -127,3 +124,7 @@ def diario():
     todo.to_csv(f, index=False)
     (OUT / "europa_diario_resumen.md").write_text(V.resumen(todo, "Europa en papel desde 16-dic-2026"), encoding="utf-8")
     print("filas", len(todo))
+
+
+if __name__ == "__main__":
+    main()
