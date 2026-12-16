@@ -50,13 +50,14 @@ def universo():
     return sorted(syms)
 
 
-def descargar(syms, periodo):
+def descargar(syms, periodo, inicio=None):
     trozos = []
     for i in range(0, len(syms), 250):
         lote = syms[i:i + 250]
         for intento in range(3):
             try:
-                d = yf.download(lote, period=periodo, interval="1d", auto_adjust=True,
+                rango = {"start": inicio} if inicio else {"period": periodo}
+                d = yf.download(lote, **rango, interval="1d", auto_adjust=True,
                                 group_by="column", threads=True, progress=False)
                 trozos.append(d)
                 break
@@ -99,46 +100,59 @@ def senales(p):
     return pd.DataFrame(filas)
 
 
+def liquidez(p):
+    C, V = p["Close"], p["Volume"].where(p["Volume"] > 0)
+    c1 = C.shift(1)
+    dolar = (C * V).shift(1).rolling(20, min_periods=15).median()
+    return (c1 >= P_MIN) & (c1 <= P_MAX) & (dolar >= MIN_DOLAR)
+
+
 def rentabilidades(sen, p, spy):
+    """Entrada en la apertura de D+1; salida al cierre de D+n.
+    base_* = media de TODAS las acciones del universo líquido ese mismo día con las mismas
+    entradas/salidas: corrige gran parte del sesgo de supervivencia (afecta igual a ambas)."""
     O, C = p["Open"], p["Close"]
-    idx = C.index
-    for h in HORIZ:
-        sen[f"ret_{h}"] = np.nan; sen[f"spy_{h}"] = np.nan
-    sen["entrada"] = np.nan
-    for i, r in sen.iterrows():
-        f = pd.Timestamp(r["fecha"])
-        if f not in idx:
-            continue
-        k = idx.get_loc(f)
-        if k + 1 >= len(idx):
-            continue
-        e = O[r["ticker"]].iloc[k + 1]; es = spy["Open"].iloc[k + 1] if len(spy) > k + 1 else np.nan
-        if not np.isfinite(e) or e <= 0:
-            continue
-        sen.at[i, "entrada"] = e
-        for h, n in HORIZ.items():
-            if k + n < len(idx):
-                sen.at[i, f"ret_{h}"] = C[r["ticker"]].iloc[k + n] / e - 1
-                sen.at[i, f"spy_{h}"] = spy["Close"].iloc[k + n] / es - 1
+    liq = liquidez(p)
+    ent = O.shift(-1)
+    sen = sen.copy()
+    sen["entrada"] = [ent.at[pd.Timestamp(f), t] if pd.Timestamp(f) in ent.index else np.nan
+                      for f, t in zip(sen["fecha"], sen["ticker"])]
+    for h, n in HORIZ.items():
+        R = C.shift(-n) / ent - 1
+        R = R.where(np.isfinite(R) & (ent > 0))
+        R = R.clip(-0.95, 5)  # cotas por datos erróneos de Yahoo
+        base = R.where(liq).mean(axis=1)
+        rs = (spy["Close"].shift(-n) / spy["Open"].shift(-1) - 1)
+        f = pd.to_datetime(sen["fecha"])
+        sen[f"ret_{h}"] = [R.at[d, t] if d in R.index and t in R.columns else np.nan for d, t in zip(f, sen["ticker"])]
+        sen[f"spy_{h}"] = [rs.get(d, np.nan) for d in f]
+        sen[f"base_{h}"] = [base.get(d, np.nan) for d in f]
     return sen
 
 
 def resumen(sen, titulo):
-    lin = [f"## {titulo}", "", "Neto = (rent. - SPY) x signo - 0,4 %. t sobre la media diaria (señales del mismo día agrupadas).", "",
-           "| tipo | periodo | horizonte | señales | días | media neta | mediana | aciertos | t |", "|---|---|---|---|---|---|---|---|---|"]
+    lin = [f"## {titulo}", "",
+           "Neto vs universo = (rent. - media de todas las acciones líquidas ese día, mismas entradas/salidas) x signo - 0,4 %.",
+           "Neto vs SPY igual pero restando SPY. t sobre la media diaria (señales del mismo día agrupadas).", "",
+           "| tipo | periodo | horizonte | señales | días | neto vs universo | mediana | aciertos | t | neto vs SPY | t SPY |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
     sen = sen.copy()
-    sen["periodo"] = np.where(sen["fecha"] >= INICIO_FORWARD, "forward", "IS 2025-oct26")
+    sen["periodo"] = np.where(sen["fecha"] >= INICIO_FORWARD, "forward", "IS " + sen["fecha"].str[:4])
     for tipo in ("COMPRA", "VENTA_CAIDA", "VENTA_CLIMAX"):
         signo = 1 if tipo == "COMPRA" else -1
-        for per in ("IS 2025-oct26", "forward"):
+        for per in sorted(sen["periodo"].unique(), key=lambda x: (x == "forward", x)):
             for h in HORIZ:
                 d = sen[(sen.tipo == tipo) & (sen.periodo == per)].dropna(subset=[f"ret_{h}"])
                 if d.empty:
                     continue
-                x = signo * (d[f"ret_{h}"] - d[f"spy_{h}"]) - COSTE
-                dia = x.groupby(d["fecha"]).mean()
-                t = dia.mean() / (dia.std(ddof=1) / np.sqrt(len(dia))) if len(dia) > 2 else np.nan
-                lin.append(f"| {tipo} | {per} | {h} | {len(x)} | {len(dia)} | {x.mean():+.2%} | {x.median():+.2%} | {(x > 0).mean():.0%} | {t:+.2f} |")
+                def tstat(x):
+                    dia = x.groupby(d["fecha"]).mean()
+                    return dia, (dia.mean() / (dia.std(ddof=1) / np.sqrt(len(dia))) if len(dia) > 2 else np.nan)
+                x = signo * (d[f"ret_{h}"] - d[f"base_{h}"]) - COSTE
+                xs = signo * (d[f"ret_{h}"] - d[f"spy_{h}"]) - COSTE
+                dia, t = tstat(x)
+                _, ts = tstat(xs)
+                lin.append(f"| {tipo} | {per} | {h} | {len(x)} | {len(dia)} | {x.mean():+.2%} | {x.median():+.2%} | {(x > 0).mean():.0%} | {t:+.2f} | {xs.mean():+.2%} | {ts:+.2f} |")
     return "\n".join(lin)
 
 
@@ -146,25 +160,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backtest", action="store_true")
     ap.add_argument("--diario", action="store_true")
+    ap.add_argument("--inicio", default="2025-01-01", help="inicio del backtest (p. ej. 2020-01-01)")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     syms = universo()
     print("universo", len(syms), flush=True)
-    p = descargar(syms + ["SPY"], "2y" if a.backtest else "6mo")
+    ini = (pd.Timestamp(a.inicio) - pd.Timedelta(days=60)).strftime("%Y-%m-%d") if a.backtest else None
+    p = descargar(syms + ["SPY"], "6mo", ini)
     spy = {k: p[k]["SPY"] for k in ("Open", "Close")}
     spy = pd.DataFrame(spy)
     for k in p:
         p[k] = p[k].drop(columns=["SPY"], errors="ignore")
     sen = senales(p)
     if a.backtest:
-        sen = sen[sen.fecha >= "2025-01-01"].reset_index(drop=True)
+        sen = sen[sen.fecha >= a.inicio].reset_index(drop=True)
         sen = rentabilidades(sen, p, spy)
-        sen.to_csv(OUT / "backtest_senales.csv", index=False)
-        txt = f"# Volumen anómalo {VERSION}: backtest {dt.date.today()}\n\nUniverso: {len(syms)} acciones USA listadas hoy (sesgo de supervivencia: faltan las deslistadas).\n\n"
+        suf = "" if a.inicio == "2025-01-01" else "_" + a.inicio[:4]
+        sen.to_csv(OUT / f"backtest_senales{suf}.csv", index=False)
+        txt = f"# Volumen anómalo {VERSION}: backtest {dt.date.today()}\n\nUniverso: {len(syms)} acciones USA listadas hoy (sesgo de supervivencia: faltan las deslistadas; se mitiga comparando con la media del mismo universo cada día).\n\n"
         txt += resumen(sen, "Resultados")
         bynd = sen[sen.ticker == "BYND"]
         txt += "\n\n## BYND\n\n" + ("```\n" + bynd.to_string(index=False) + "\n```" if len(bynd) else "sin señales")
-        (OUT / "backtest_resumen.md").write_text(txt, encoding="utf-8")
+        (OUT / f"backtest_resumen{suf}.md").write_text(txt, encoding="utf-8")
         print(txt)
     else:
         f = OUT / "senales.csv"
@@ -174,7 +191,7 @@ def main():
         clave = set(zip(hist.get("fecha", []), hist.get("tipo", []), hist.get("ticker", [])))
         nuevas = nuevas[[(r.fecha, r.tipo, r.ticker) not in clave for r in nuevas.itertuples()]]
         todas = pd.concat([hist[[c for c in sen.columns if c in hist.columns]], nuevas], ignore_index=True)
-        cols = ["entrada"] + [f"{a}_{h}" for h in HORIZ for a in ("ret", "spy")]
+        cols = ["entrada"] + [f"{a}_{h}" for h in HORIZ for a in ("ret", "spy", "base")]
         previo = todas.reindex(columns=cols).copy()
         todas = rentabilidades(todas, p, spy)
         for c in cols:  # no borrar rentabilidades ya calculadas que queden fuera de la ventana de 6 meses

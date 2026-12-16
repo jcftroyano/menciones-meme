@@ -1,6 +1,8 @@
 name: volumen_backtest
 on:
   workflow_dispatch:
+    inputs:
+      inicio: {description: "Inicio AAAA-MM-DD", required: true, default: "2025-01-01"}
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: false
@@ -9,7 +11,7 @@ permissions:
 jobs:
   volumen:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,7 +19,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python volumen.py --backtest
+      - run: python volumen.py --backtest --inicio "${{ inputs.inicio }}"
       - name: guardar datos
         run: |
           git config user.name "menciones-bot"
