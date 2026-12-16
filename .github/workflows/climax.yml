@@ -1,0 +1,27 @@
+name: climax
+on:
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  climax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python climax_variantes.py
+      - name: guardar datos
+        run: |
+          git config user.name "menciones-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos
+          git diff --cached --quiet || git commit -m "climax variantes $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
