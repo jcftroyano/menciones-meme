@@ -19,7 +19,7 @@ FX = {"EUR": 1.0, "GBp": 0.0117, "GBP": 1.17, "GBX": 0.0117, "CHF": 1.07, "SEK":
 
 
 def universo_pais(region, suf):
-    out, off = {}, 0
+    out, off, vistos = {}, 0, set()
     while True:
         q = EquityQuery("and", [EquityQuery("eq", ["region", region]), EquityQuery("gt", ["intradaymarketcap", 5e7])])
         try:
@@ -27,11 +27,13 @@ def universo_pais(region, suf):
         except Exception as e:
             print("screen error", region, off, e, flush=True); break
         qs = r.get("quotes", []) if isinstance(r, dict) else []
+        antes = len(vistos)
         for x in qs:
+            vistos.add(x.get("symbol", ""))
             s = x.get("symbol", "")
             if s.endswith(suf):
                 out[s] = x.get("currency", "EUR")
-        if len(qs) < 250:
+        if len(qs) < 250 or len(vistos) == antes or off > 6000:  # sin novedades: la paginación no avanza
             break
         off += 250
         time.sleep(1)
