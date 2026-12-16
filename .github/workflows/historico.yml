@@ -7,7 +7,7 @@ on:
       desde: {description: "AAAA-MM-DD", required: true, default: "2026-11-01"}
       hasta: {description: "AAAA-MM-DD", required: true, default: "2026-12-17"}
 concurrency:
-  group: datos
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 permissions:
   contents: write

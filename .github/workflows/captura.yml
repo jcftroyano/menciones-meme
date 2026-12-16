@@ -4,7 +4,7 @@ on:
     - cron: "*/30 * * * *"   # cada 30 min (repo privado: 2.000 min/mes gratis). Público: cambiar a */10
   workflow_dispatch:
 concurrency:
-  group: datos
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 permissions:
   contents: write

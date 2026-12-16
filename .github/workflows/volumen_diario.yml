@@ -4,7 +4,7 @@ on:
     - cron: "15 22 * * 1-5"   # 23:15 Madrid en invierno, tras el cierre USA
   workflow_dispatch:
 concurrency:
-  group: datos
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 permissions:
   contents: write

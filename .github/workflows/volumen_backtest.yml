@@ -2,7 +2,7 @@ name: volumen_backtest
 on:
   workflow_dispatch:
 concurrency:
-  group: datos
+  group: ${{ github.workflow }}
   cancel-in-progress: false
 permissions:
   contents: write
