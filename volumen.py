@@ -195,7 +195,7 @@ def main():
         print(txt)
     else:
         f = OUT / "senales.csv"
-        hist = pd.read_csv(f) if f.exists() else pd.DataFrame(columns=sen.columns)
+        hist = pd.read_csv(f, keep_default_na=False, na_values=[""]) if f.exists() else pd.DataFrame(columns=sen.columns)
         ultima = sen.fecha.max() if len(sen) else None
         nuevas = sen[sen.fecha == ultima] if ultima else sen.iloc[0:0]
         clave = set(zip(hist.get("fecha", []), hist.get("tipo", []), hist.get("ticker", [])))

@@ -39,7 +39,7 @@ def nw_t(x, fechas, lag):
 
 
 def main():
-    sen = pd.read_csv(OUT / "backtest_senales_2020.csv")
+    sen = pd.read_csv(OUT / "backtest_senales_2020.csv", keep_default_na=False, na_values=[""])
     sen = sen[sen.tipo == "VENTA_CLIMAX"].reset_index(drop=True)
     tick = sorted(sen.ticker.unique())
     print("señales", len(sen), "tickers", len(tick), flush=True)
