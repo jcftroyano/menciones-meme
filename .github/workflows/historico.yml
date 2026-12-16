@@ -1,0 +1,31 @@
+name: historico
+on:
+  workflow_dispatch:
+    inputs:
+      tickers: {description: "Tickers separados por coma", required: true, default: "BYND"}
+      nombres: {description: "Nombres separados por ; (mismo orden)", required: false, default: "beyond meat"}
+      desde: {description: "AAAA-MM-DD", required: true, default: "2026-11-01"}
+      hasta: {description: "AAAA-MM-DD", required: true, default: "2026-12-17"}
+concurrency:
+  group: datos
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  historico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python historico_reddit.py --tickers "${{ inputs.tickers }}" --nombres "${{ inputs.nombres }}" --desde "${{ inputs.desde }}" --hasta "${{ inputs.hasta }}"
+      - name: guardar datos
+        run: |
+          git config user.name "menciones-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos
+          git diff --cached --quiet || git commit -m "historico ${{ inputs.tickers }}"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
