@@ -38,7 +38,7 @@ def universo():
     syms = set()
     for u in urls:
         t = requests.get(u, timeout=60, headers={"User-Agent": "Mozilla/5.0"}).text
-        df = pd.read_csv(io.StringIO(t), sep="|")
+        df = pd.read_csv(io.StringIO(t), sep="|", dtype=str, keep_default_na=False)
         df = df[~df.iloc[:, 0].astype(str).str.startswith("File Creation")]
         col = "Symbol" if "Symbol" in df.columns else "ACT Symbol"
         df = df[(df["ETF"] == "N") & (df["Test Issue"] == "N")]

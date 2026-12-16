@@ -25,7 +25,7 @@ CARPETA = Path(__file__).resolve().parent / "datos"
 NY = ZoneInfo("America/New_York")
 UTC = dt.timezone.utc
 API = "https://apewisdom.io/api/v1.0/filter/all-stocks/page/{p}"
-PAGINAS = 3  # top ~300 tickers
+PAGINAS = 12  # todo el ranking de ApeWisdom (~800-1.000 tickers); para al llegar a una página vacía
 
 # ---------------- REGLA FIJADA DE ANTEMANO (16-dic-2026) ----------------
 # No tocar estos números: si se cambian, nueva versión (v1_01) y se anota la fecha.
@@ -112,16 +112,22 @@ def descargar():
     s = requests.Session()
     s.headers["User-Agent"] = "Mozilla/5.0 (compatible; menciones-meme/1.0)"
     for p in range(1, PAGINAS + 1):
+        res = []
         for intento in range(2):
             try:
                 r = s.get(API.format(p=p), timeout=20)
                 r.raise_for_status()
-                filas += r.json().get("results", [])
+                res = r.json().get("results", [])
+                filas += res
                 break
             except Exception as e:
                 if intento == 1:
                     log(f"ERROR página {p}: {e}")
                 time.sleep(3)
+        else:
+            continue
+        if not res:
+            break
     return filas
 
 
