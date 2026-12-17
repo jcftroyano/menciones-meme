@@ -3,12 +3,12 @@
 Put comprado en papel para cada señal de corto nueva (CORTO_MV y CORTO_PICO). Juan, 17-dic-2026. REGLA FIJA:
 - Vencimiento: el primero con >= 21 días naturales, el más cercano a 30 días.
 - Strike: el más cercano al último precio de la acción (ATM).
-- Prima: el ASK de Yahoo en el momento del registro (tras el cierre USA); si no hay ask > 0, se apunta "sin_ask" y no cuenta.
+- Prima: el ASK (CBOE, retrasado) en el momento del registro (tras el cierre USA); si no hay ask > 0, se apunta "sin_ask" y no cuenta.
 - Si la acción no tiene opciones listadas: "sin_opciones".
 - Cada día se apunta el BID del mismo put (lo que se cobraría al venderlo) y el precio de la acción.
 - Al vencer: valor = max(K - cierre del día de vencimiento, 0).
 - Resultado: (valor - prima) / prima, a D5 y D20 sesiones tras el registro (marca más cercana) y a vencimiento.
-Datos: Yahoo vía yfinance (gratis); IBKR no es accesible desde GitHub. Las cotizaciones de opciones de small caps
+Datos: cotizaciones retrasadas de CBOE (gratis); Yahoo no da opciones desde GitHub e IBKR no es accesible. Las cotizaciones de opciones de small caps
 fuera de horario pueden estar viejas o vacías: por eso se guarda también el último precio negociado.
 """
 import datetime as dt
@@ -23,38 +23,53 @@ def leer(f):
     return pd.read_csv(f, keep_default_na=False, na_values=[""]) if f.exists() else pd.DataFrame()
 
 
+def cadena_cboe(t):
+    """Cotizaciones retrasadas (~15 min) de CBOE: todas las opciones del subyacente. None si no tiene opciones."""
+    import requests, re
+    r = requests.get(f"https://cdn.cboe.com/api/global/delayed_quotes/options/{t.replace('.', '')}.json", timeout=60,
+                     headers={"User-Agent": "Mozilla/5.0"})
+    if r.status_code in (403, 404):
+        return None, None
+    r.raise_for_status()
+    d = r.json()["data"]
+    filas = []
+    for o in d.get("options", []):
+        m = re.match(r"^([A-Z.]+?)(\d{6})([CP])(\d{8})$", o["option"])
+        if not m or m.group(3) != "P":
+            continue
+        filas.append({"contrato": o["option"], "vencimiento": dt.datetime.strptime(m.group(2), "%y%m%d").date().isoformat(),
+                      "strike": int(m.group(4)) / 1000, "bid": o.get("bid"), "ask": o.get("ask"),
+                      "ultimo": o.get("last_trade_price"), "iv": o.get("iv"), "open_interest": o.get("open_interest")})
+    return pd.DataFrame(filas), float(d.get("current_price") or d.get("close") or np.nan)
+
+
 def elegir_put(t):
-    tk = yf.Ticker(t.replace(".", "-"))
-    venc = list(tk.options or [])
-    if not venc:
+    puts, spot = cadena_cboe(t)
+    if puts is None or puts.empty:
         return {"estado": "sin_opciones"}
     hoy = dt.date.today()
-    cand = [(abs((dt.date.fromisoformat(v) - hoy).days - 30), v) for v in venc if (dt.date.fromisoformat(v) - hoy).days >= 21]
-    if not cand:
+    dias = puts.vencimiento.map(lambda v: (dt.date.fromisoformat(v) - hoy).days)
+    ok = puts[dias >= 21]
+    if ok.empty:
         return {"estado": "sin_vencimiento_21d"}
-    v = min(cand)[1]
-    spot = float(tk.history(period="5d")["Close"].iloc[-1])
-    puts = tk.option_chain(v).puts
-    if puts.empty:
-        return {"estado": "sin_puts"}
-    fila = puts.iloc[(puts["strike"] - spot).abs().argsort().iloc[0]]
-    ask = float(fila.get("ask", np.nan) or np.nan)
+    v = ok.vencimiento.iloc[(ok.vencimiento.map(lambda v: abs((dt.date.fromisoformat(v) - hoy).days - 30))).argsort().iloc[0]]
+    c = ok[ok.vencimiento == v]
+    fila = c.iloc[(c.strike - spot).abs().argsort().iloc[0]]
+    ask = float(fila["ask"] or 0)
     return {"estado": "abierto" if ask > 0 else "sin_ask", "vencimiento": v, "strike": float(fila["strike"]),
-            "contrato": fila["contractSymbol"], "spot": spot, "ask": ask, "bid": float(fila.get("bid", np.nan) or np.nan),
-            "ultimo": float(fila.get("lastPrice", np.nan) or np.nan), "iv": float(fila.get("impliedVolatility", np.nan) or np.nan),
-            "open_interest": fila.get("openInterest", np.nan)}
+            "contrato": fila["contrato"], "spot": spot, "ask": ask, "bid": fila["bid"], "ultimo": fila["ultimo"],
+            "iv": fila["iv"], "open_interest": fila["open_interest"], "fuente": "CBOE retrasado"}
 
 
 def marcar(r):
-    tk = yf.Ticker(r["ticker"].replace(".", "-"))
-    spot = float(tk.history(period="5d")["Close"].iloc[-1])
-    puts = tk.option_chain(r["vencimiento"]).puts
-    f = puts[puts["contractSymbol"] == r["contrato"]]
+    puts, spot = cadena_cboe(r["ticker"])
+    if puts is None:
+        return {"spot": np.nan}
+    f = puts[puts.contrato == r["contrato"]]
     if f.empty:
         return {"spot": spot}
     f = f.iloc[0]
-    return {"spot": spot, "bid": float(f.get("bid", np.nan) or np.nan), "ask": float(f.get("ask", np.nan) or np.nan),
-            "ultimo": float(f.get("lastPrice", np.nan) or np.nan)}
+    return {"spot": spot, "bid": f["bid"], "ask": f["ask"], "ultimo": f["ultimo"]}
 
 
 def actualizar(nuevas_senales):
