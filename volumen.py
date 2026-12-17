@@ -195,6 +195,21 @@ def prestamo_ibkr():
     return out
 
 
+def prestamo_iborrowdesk(t):
+    """Datos de préstamo de IBKR vía iborrowdesk.com (último registro): (fee anual %, disponibles)."""
+    import requests
+    try:
+        r = requests.get(f"https://iborrowdesk.com/api/ticker/{t}", timeout=30,
+                         headers={"User-Agent": "Mozilla/5.0 (menciones-meme)"})
+        d = r.json()
+        ult = (d.get("daily") or d.get("real_time") or [])[-1]
+        time.sleep(1)
+        return (ult.get("fee"), ult.get("available"))
+    except Exception as e:
+        print("iborrowdesk", t, e, flush=True)
+        return (None, None)
+
+
 def senales_mv(p):
     """CORTO_MV (fijada 16-dic-2026 en primera_mencion.py, en corto desde 17-dic): primera mención en
     r/Shortsqueeze (sin mención en 30 días) y pico de volumen (RVOL>=3, líquida) ese día de sesión o el siguiente."""
@@ -300,6 +315,9 @@ def main():
             nuevas = nuevas.copy()
             nuevas["fecha_registro"] = dt.date.today().isoformat()
             fee = prestamo_ibkr()
+            cortos = set(nuevas.loc[nuevas.tipo.str.startswith(("CORTO", "VENTA")), "ticker"])
+            for t in cortos - set(fee):
+                fee[t] = prestamo_iborrowdesk(t)
             nuevas["ibkr_fee_anual_pct"] = [fee.get(t, (None, None))[0] for t in nuevas.ticker]
             nuevas["ibkr_disponibles"] = [fee.get(t, (None, None))[1] for t in nuevas.ticker]
         todas = pd.concat([hist, nuevas], ignore_index=True)
