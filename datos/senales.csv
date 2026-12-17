@@ -1,0 +1,2 @@
+id,ts_utc,ts_ny,fase,tipo,ticker,name,rank,m24,d24,r1h,r1h_prev,base_h,ratio_base,ratio_acel,pico_r1h,precio,cierre_prev,ret_desde_cierre_pct,version
+202612171531_NBIS_C,2026-12-17T15:31:00Z,2026-12-17 10:31,sesion,COMPRA,NBIS,Nebius Group,13,36,24,17.0,0.0,1.0,17.0,17.0,17.0,102.19499969482422,93.4000015258789,9.42,v1_00
