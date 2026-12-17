@@ -327,11 +327,7 @@ def main():
         for c in cols:  # no borrar rentabilidades ya calculadas que queden fuera de la ventana de 6 meses
             todas[c] = todas[c].fillna(pd.to_numeric(previo[c], errors="coerce"))
         todas.to_csv(f, index=False)
-        try:
-            import puts_papel
-            puts_papel.actualizar(todas[todas.fecha.isin(recientes)])
-        except Exception as e:
-            print("puts en papel: error", e, flush=True)
+        # Puts en papel: los registra la tarea diaria con IBKR (ver PUTS_IBKR.md); Yahoo y CBOE bloquean a GitHub.
         print(f"señales nuevas {ultima}: {len(nuevas)}")
         print(nuevas.to_string(index=False))
         (OUT / "resumen.md").write_text(resumen(todas, f"En papel desde 16-dic-2026 ({VERSION})"), encoding="utf-8")
