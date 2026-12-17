@@ -29,6 +29,8 @@ OUT = Path(__file__).resolve().parent / "datos" / "volumen"
 RVOL_MIN, FRESCO_D, RET_MIN, SUBIDA_20, MIN_DOLAR, P_MIN, P_MAX = 3.0, 20, 0.05, 0.5, 1e6, 1.0, 100.0
 COSTE = 0.004
 PRESTAMO_CORTO_PICO = 0.25   # préstamo estimado 25 % anual (small caps que acaban de subir con volumen)
+# Préstamo por tipo de corto: (etiqueta, % anual). CORTO_MV con dos escenarios (Juan 17-dic-2026).
+PRESTAMOS = {"CORTO_PICO": [("", 0.25)], "CORTO_MV": [(" p25", 0.25), (" p100", 1.0)]}
 HORIZ = {"d1": 1, "d5": 5, "d20": 20, "d60": 60}
 INICIO_FORWARD = "2026-10-16"   # regla de Juan: 2 últimos meses aparte
 
@@ -136,14 +138,15 @@ def rentabilidades(sen, p, spy):
 
 def resumen(sen, titulo):
     lin = [f"## {titulo}", "",
-           "Neto vs universo = (rent. - media de todas las acciones líquidas ese día, mismas entradas/salidas) x signo - 0,4 % (CORTO_PICO además - préstamo 25 % anual).",
+           "Neto vs universo = (rent. - media de todas las acciones líquidas ese día, mismas entradas/salidas) x signo - 0,4 % (CORTO_PICO además - préstamo 25 % anual; CORTO_MV con 25 % y 100 %).",
            "Neto vs SPY igual pero restando SPY. t de Newey-West (lag = horizonte) sobre la media diaria (señales del mismo día agrupadas).", "",
            "| tipo | periodo | horizonte | señales | días | neto vs universo | mediana | aciertos | t | neto vs SPY | t SPY |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
     sen = sen.copy()
     sen["periodo"] = np.where(sen["fecha"] >= INICIO_FORWARD, "forward", "IS " + sen["fecha"].str[:4])
-    for tipo in ("COMPRA", "VENTA_CAIDA", "VENTA_CLIMAX", "CORTO_PICO"):
-        signo = 1 if tipo == "COMPRA" else -1
+    for tipo in ("COMPRA", "VENTA_CAIDA", "VENTA_CLIMAX", "CORTO_PICO", "CORTO_MV"):
+      signo = 1 if tipo == "COMPRA" else -1
+      for etq, tasa in PRESTAMOS.get(tipo, [("", 0.0)]):
         for per in sorted(sen["periodo"].unique(), key=lambda x: (x == "forward", x)):
             for h in HORIZ:
                 d = sen[(sen.tipo == tipo) & (sen.periodo == per)].dropna(subset=[f"ret_{h}"])
@@ -162,13 +165,94 @@ def resumen(sen, titulo):
                     for k in range(1, L + 1):
                         v += 2 * (1 - k / (L + 1)) * (e[k:] @ e[:-k]) / n
                     return dia, dia.mean() / np.sqrt(max(v, 1e-18) / n)
-                prest = PRESTAMO_CORTO_PICO * HORIZ[h] / 252 if tipo == "CORTO_PICO" else 0.0
+                prest = tasa * HORIZ[h] / 252
                 x = signo * (d[f"ret_{h}"] - d[f"base_{h}"]) - COSTE - prest
                 xs = signo * (d[f"ret_{h}"] - d[f"spy_{h}"]) - COSTE - prest
                 dia, t = tstat(x)
                 _, ts = tstat(xs)
-                lin.append(f"| {tipo} | {per} | {h} | {len(x)} | {len(dia)} | {x.mean():+.2%} | {x.median():+.2%} | {(x > 0).mean():.0%} | {t:+.2f} | {xs.mean():+.2%} | {ts:+.2f} |")
+                lin.append(f"| {tipo}{etq} | {per} | {h} | {len(x)} | {len(dia)} | {x.mean():+.2%} | {x.median():+.2%} | {(x > 0).mean():.0%} | {t:+.2f} | {xs.mean():+.2%} | {ts:+.2f} |")
     return "\n".join(lin)
+
+
+def prestamo_ibkr():
+    """Lista pública de IBKR de acciones prestables (fee anual % y acciones disponibles), por FTP."""
+    import urllib.request
+    out = {}
+    try:
+        txt = urllib.request.urlopen("ftp://shortstock:@ftp3.interactivebrokers.com/usa.txt", timeout=60).read().decode("latin-1")
+        cab = None
+        for l in txt.splitlines():
+            if l.startswith("#SYM"):
+                cab = [c.strip("#").strip().upper() for c in l.split("|")]
+                continue
+            if l.startswith("#") or not cab:
+                continue
+            c = dict(zip(cab, l.split("|")))
+            out[c.get("SYM", "").strip()] = (c.get("FEERATE", "").strip(), c.get("AVAILABLE", "").strip())
+        print("IBKR prestables:", len(out), flush=True)
+    except Exception as e:
+        print("IBKR préstamo no disponible:", e, flush=True)
+    return out
+
+
+def senales_mv(p):
+    """CORTO_MV (fijada 16-dic-2026 en primera_mencion.py, en corto desde 17-dic): primera mención en
+    r/Shortsqueeze (sin mención en 30 días) y pico de volumen (RVOL>=3, líquida) ese día de sesión o el siguiente."""
+    import requests, primera_mencion as PM
+    from zoneinfo import ZoneInfo
+    ny = ZoneInfo("America/New_York")
+    hasta = int(time.time()); desde = hasta - 75 * 86400
+    filas, after = [], desde
+    s = requests.Session(); s.headers["User-Agent"] = "menciones-meme/1.0"
+    for _ in range(200):
+        r = s.get("https://arctic-shift.photon-reddit.com/api/posts/search", timeout=60,
+                  params={"subreddit": "Shortsqueeze", "after": after, "before": hasta, "limit": 100, "sort": "asc",
+                          "fields": "id,created_utc,title,selftext"})
+        if r.status_code != 200:
+            time.sleep(10); continue
+        data = r.json().get("data") or []
+        if not data:
+            break
+        filas += data
+        nuevo = int(data[-1]["created_utc"])
+        if len(data) < 100 or nuevo <= after:
+            break
+        after = nuevo; time.sleep(0.5)
+    univ = set(p["Close"].columns)
+    m = []
+    for d in filas:
+        texto = (d.get("title") or "") + " " + (d.get("selftext") or "")
+        ts = {x.upper() for x in PM.RE_CASH.findall(texto)} | {x for x in PM.RE_MAY.findall(texto) if x not in PM.COMUNES}
+        fecha = dt.datetime.fromtimestamp(int(d["created_utc"]), dt.timezone.utc).astimezone(ny).date()
+        m += [(t, fecha) for t in ts & univ]
+    m = pd.DataFrame(m, columns=["ticker", "fecha_post"]).drop_duplicates().sort_values(["ticker", "fecha_post"])
+    if m.empty:
+        return pd.DataFrame()
+    m["prev"] = m.groupby("ticker")["fecha_post"].shift(1)
+    lim = (dt.datetime.fromtimestamp(desde, dt.timezone.utc) + dt.timedelta(days=31)).date()
+    prim = m[(m.fecha_post >= lim) & (m.prev.isna() | ((pd.to_datetime(m.fecha_post) - pd.to_datetime(m.prev)).dt.days > 30))]
+    C, Vv = p["Close"], p["Volume"].where(p["Volume"] > 0)
+    liq = liquidez(p)
+    rvol = Vv / Vv.shift(1).rolling(20, min_periods=15).median()
+    pico = (rvol >= RVOL_MIN) & liq
+    idx = C.index
+    out = []
+    for r in prim.itertuples():
+        k = idx.searchsorted(pd.Timestamp(r.fecha_post), side="right") - 1
+        if k < 0:
+            continue
+        for j in (k, k + 1):
+            if j < len(idx) and bool(pico.iat[j, C.columns.get_loc(r.ticker)]):
+                f = idx[j]
+                out.append({"fecha": f.strftime("%Y-%m-%d"), "tipo": "CORTO_MV", "ticker": r.ticker,
+                            "rvol": round(float(rvol.at[f, r.ticker]), 2),
+                            "ret_dia": round(float(C.at[f, r.ticker] / C[r.ticker].iloc[j - 1] - 1), 4),
+                            "subida_20d": round(float(C.at[f, r.ticker] / C[r.ticker].iloc[max(j - 20, 0)] - 1), 3),
+                            "cierre": round(float(C.at[f, r.ticker]), 4), "volumen": int(Vv.at[f, r.ticker]),
+                            "version": VERSION, "fecha_post": str(r.fecha_post)})
+                break
+    print("CORTO_MV candidatas:", len(out), flush=True)
+    return pd.DataFrame(out)
 
 
 def main():
@@ -201,11 +285,24 @@ def main():
     else:
         f = OUT / "senales.csv"
         hist = pd.read_csv(f, keep_default_na=False, na_values=[""]) if f.exists() else pd.DataFrame(columns=sen.columns)
-        ultima = sen.fecha.max() if len(sen) else None
-        nuevas = sen[sen.fecha == ultima] if ultima else sen.iloc[0:0]
+        try:
+            mv = senales_mv(p)
+            sen = pd.concat([sen, mv], ignore_index=True)
+        except Exception as e:
+            print("CORTO_MV no disponible hoy:", e, flush=True)
+        fechas = sorted(sen.fecha.unique()) if len(sen) else []
+        ultima = fechas[-1] if fechas else None
+        recientes = fechas[-3:]  # las 3 últimas sesiones: posts de la tarde/noche y picos del día siguiente
+        nuevas = sen[sen.fecha.isin(recientes)] if ultima else sen.iloc[0:0]
         clave = set(zip(hist.get("fecha", []), hist.get("tipo", []), hist.get("ticker", [])))
         nuevas = nuevas[[(r.fecha, r.tipo, r.ticker) not in clave for r in nuevas.itertuples()]]
-        todas = pd.concat([hist[[c for c in sen.columns if c in hist.columns]], nuevas], ignore_index=True)
+        if len(nuevas):
+            nuevas = nuevas.copy()
+            nuevas["fecha_registro"] = dt.date.today().isoformat()
+            fee = prestamo_ibkr()
+            nuevas["ibkr_fee_anual_pct"] = [fee.get(t, (None, None))[0] for t in nuevas.ticker]
+            nuevas["ibkr_disponibles"] = [fee.get(t, (None, None))[1] for t in nuevas.ticker]
+        todas = pd.concat([hist, nuevas], ignore_index=True)
         cols = ["entrada"] + [f"{a}_{h}" for h in HORIZ for a in ("ret", "spy", "base")]
         previo = todas.reindex(columns=cols).copy()
         todas = rentabilidades(todas, p, spy)
