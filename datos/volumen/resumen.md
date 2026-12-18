@@ -5,9 +5,9 @@ Neto vs SPY igual pero restando SPY. t de Newey-West (lag = horizonte) sobre la 
 
 | tipo | periodo | horizonte | señales | días | neto vs universo | mediana | aciertos | t | neto vs SPY | t SPY |
 |---|---|---|---|---|---|---|---|---|---|---|
-| COMPRA | forward | d1 | 13 | 3 | -0.27% | -0.73% | 46% | -1.73 | -0.18% | -1.27 |
-| VENTA_CAIDA | forward | d1 | 15 | 3 | -1.32% | -1.54% | 27% | -4.37 | -1.35% | -3.02 |
+| COMPRA | forward | d1 | 23 | 4 | +0.77% | +0.02% | 52% | +0.44 | +0.85% | +0.43 |
+| VENTA_CAIDA | forward | d1 | 18 | 4 | -0.50% | -0.81% | 39% | -0.06 | -0.54% | -0.07 |
 | VENTA_CLIMAX | forward | d1 | 1 | 1 | -20.90% | -20.90% | 0% | +nan | -21.28% | +nan |
-| CORTO_PICO | forward | d1 | 13 | 3 | -0.63% | -0.17% | 38% | -2.46 | -0.71% | -1.74 |
-| CORTO_MV p25 | forward | d1 | 2 | 2 | -3.21% | -3.21% | 0% | +nan | -3.18% | +nan |
-| CORTO_MV p100 | forward | d1 | 2 | 2 | -3.50% | -3.50% | 0% | +nan | -3.48% | +nan |
+| CORTO_PICO | forward | d1 | 23 | 4 | -1.66% | -0.92% | 35% | -1.89 | -1.74% | -1.78 |
+| CORTO_MV p25 | forward | d1 | 3 | 3 | -3.44% | -3.91% | 0% | -12.62 | -3.45% | -8.83 |
+| CORTO_MV p100 | forward | d1 | 3 | 3 | -3.74% | -4.21% | 0% | -13.72 | -3.74% | -9.59 |
