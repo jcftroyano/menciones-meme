@@ -1,3 +1,4 @@
 id,fecha_senal,ticker,fecha_entrada,hora_utc,spot,vencimiento,strike,put_conid,ask,bid,iv_anual,estado,bid_d5,spot_d5,bid_d20,spot_d20,valor_venc
 2026-12-15_CORTO_MV_IQMX,2026-12-15,IQMX,2026-12-17,15:12,13.715,2027-01-15,12.5,946942208,2.6,0.75,0.7928,abierto,,,,,
 2026-12-14_CORTO_MV_PLAY,2026-12-14,PLAY,2026-12-17,15:12,6.99,2027-01-15,7,877431096,0.9,0.65,0.9649,abierto,,,,,
+2026-12-17_CORTO_MV_WOLF,2026-12-17,WOLF,2026-12-18,15:11,29.695,2027-01-15,30,870727121,3.7,3.25,1.038,abierto,,,,,
