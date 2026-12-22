@@ -5,15 +5,15 @@ Neto vs SPY igual pero restando SPY. t de Newey-West (lag = horizonte) sobre la 
 
 | tipo | periodo | horizonte | señales | días | neto vs universo | mediana | aciertos | t | neto vs SPY | t SPY |
 |---|---|---|---|---|---|---|---|---|---|---|
-| COMPRA | forward | d1 | 52 | 5 | +0.25% | -0.41% | 46% | +0.42 | +0.28% | +0.41 |
-| COMPRA | forward | d5 | 6 | 1 | +3.59% | +1.01% | 50% | +nan | +2.16% | +nan |
-| VENTA_CAIDA | forward | d1 | 31 | 5 | -0.33% | -1.19% | 39% | -0.08 | -0.35% | -0.09 |
-| VENTA_CAIDA | forward | d5 | 8 | 1 | -6.88% | -6.93% | 25% | +nan | -5.45% | +nan |
-| VENTA_CLIMAX | forward | d1 | 5 | 2 | +1.01% | +3.71% | 80% | +nan | +0.94% | +nan |
-| VENTA_CLIMAX | forward | d5 | 1 | 1 | -18.33% | -18.33% | 0% | +nan | -16.90% | +nan |
-| CORTO_PICO | forward | d1 | 52 | 5 | -1.15% | -0.49% | 44% | -2.25 | -1.18% | -2.11 |
-| CORTO_PICO | forward | d5 | 6 | 1 | -4.88% | -2.30% | 17% | +nan | -3.45% | +nan |
-| CORTO_MV p25 | forward | d1 | 3 | 3 | -3.45% | -3.92% | 0% | -12.62 | -3.45% | -8.83 |
-| CORTO_MV p25 | forward | d5 | 1 | 1 | -29.25% | -29.25% | 0% | +nan | -27.82% | +nan |
-| CORTO_MV p100 | forward | d1 | 3 | 3 | -3.74% | -4.22% | 0% | -13.71 | -3.74% | -9.59 |
-| CORTO_MV p100 | forward | d5 | 1 | 1 | -30.74% | -30.74% | 0% | +nan | -29.31% | +nan |
+| COMPRA | forward | d1 | 58 | 6 | -0.30% | -0.76% | 43% | -0.70 | -0.30% | -0.70 |
+| COMPRA | forward | d5 | 9 | 2 | +2.99% | +0.66% | 56% | +nan | +1.41% | +nan |
+| VENTA_CAIDA | forward | d1 | 31 | 5 | -0.34% | -1.20% | 39% | -0.09 | -0.35% | -0.09 |
+| VENTA_CAIDA | forward | d5 | 14 | 2 | -2.28% | -2.29% | 43% | +nan | -0.66% | +nan |
+| VENTA_CLIMAX | forward | d1 | 6 | 3 | +1.43% | +3.99% | 67% | -0.54 | +1.41% | -0.54 |
+| VENTA_CLIMAX | forward | d5 | 1 | 1 | -18.32% | -18.32% | 0% | +nan | -16.90% | +nan |
+| CORTO_PICO | forward | d1 | 58 | 6 | -0.60% | -0.13% | 47% | -0.36 | -0.60% | -0.31 |
+| CORTO_PICO | forward | d5 | 9 | 2 | -4.28% | -1.96% | 22% | +nan | -2.71% | +nan |
+| CORTO_MV p25 | forward | d1 | 3 | 3 | -3.45% | -3.92% | 0% | -12.67 | -3.45% | -8.83 |
+| CORTO_MV p25 | forward | d5 | 2 | 2 | -20.08% | -20.08% | 0% | +nan | -18.44% | +nan |
+| CORTO_MV p100 | forward | d1 | 3 | 3 | -3.75% | -4.22% | 0% | -13.76 | -3.74% | -9.59 |
+| CORTO_MV p100 | forward | d5 | 2 | 2 | -21.57% | -21.57% | 0% | +nan | -19.92% | +nan |
