@@ -10907,3 +10907,477 @@ ts_utc,ticker,name,rank,mentions,mentions_24h_ago,upvotes
 2026-12-27T22:59:00Z,PSQL,Pasqal Holding SA,474,1,,1
 2026-12-27T22:59:00Z,NUAI,New Era Energy & Digital,475,1,1,2
 2026-12-27T22:59:00Z,FPH,Five Point Holdings,476,1,,3
+2026-12-27T23:31:00Z,NVDA,NVIDIA,1,46,22,119
+2026-12-27T23:31:00Z,SPY,SPDR S&amp;P 500 ETF Trust,2,44,26,359
+2026-12-27T23:31:00Z,QQQ,Invesco QQQ ETF,3,23,8,91
+2026-12-27T23:31:00Z,MT,ArcelorMittal,4,14,1,27
+2026-12-27T23:31:00Z,VOO,Vanguard S&amp;P 500 ETF,5,14,24,28
+2026-12-27T23:31:00Z,SGOV,iShares Trust - iShares 0-3 Month Treasury Bond ETF,6,13,11,28
+2026-12-27T23:31:00Z,EU,enCore Energy,7,10,6,12
+2026-12-27T23:31:00Z,AMD,AMD,8,9,13,16
+2026-12-27T23:31:00Z,MD,Mednax,9,9,,26
+2026-12-27T23:31:00Z,VT,"Vanguard Group, Inc. - Vanguard Total World Stock ETF",10,9,12,12
+2026-12-27T23:31:00Z,DTE,DTE Energy,11,8,7,28
+2026-12-27T23:31:00Z,MU,Micron Technology,12,8,5,14
+2026-12-27T23:31:00Z,GOOG,Alphabet (Google),13,7,3,121
+2026-12-27T23:31:00Z,TSLA,Tesla,14,7,6,494
+2026-12-27T23:31:00Z,SOXL,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bull 3X Share,15,7,1,16
+2026-12-27T23:31:00Z,VTI,Vanguard Total Stock Market ETF,16,7,7,16
+2026-12-27T23:31:00Z,META,Meta Platforms (Facebook),17,7,6,9
+2026-12-27T23:31:00Z,MSTR,MicroStrategy,18,6,1,11
+2026-12-27T23:31:00Z,AGI,Alamos Gold,19,5,9,11
+2026-12-27T23:31:00Z,SPCX,SpaceX,20,5,9,6
+2026-12-27T23:31:00Z,INTC,Intel,21,4,1,3
+2026-12-27T23:31:00Z,IT,Gartner,22,4,6,7
+2026-12-27T23:31:00Z,CSV,Carriage Services,23,4,,20
+2026-12-27T23:31:00Z,GOOGL,Alphabet (Google),24,4,2,13
+2026-12-27T23:31:00Z,SNDK,Sandisk,25,4,1,53
+2026-12-27T23:31:00Z,TSM,TSMC,26,3,6,6
+2026-12-27T23:31:00Z,AVGO,Broadcom,27,3,1,5
+2026-12-27T23:31:00Z,MRNA,Moderna,28,3,1,9
+2026-12-27T23:31:00Z,PANW,Palo Alto Networks,29,3,5,5
+2026-12-27T23:31:00Z,SCHD,Schwab Strategic Trust - CSIM Schwab US Dividend Equity ETF,30,3,7,19
+2026-12-27T23:31:00Z,MAGA,ETF Series Solutions Trust - Point Bridge GOP Stock Tracker ETF,31,3,2,38
+2026-12-27T23:31:00Z,SLS,Sellas Life Sciences,32,3,1,10
+2026-12-27T23:31:00Z,GME,GameStop,33,3,1,6
+2026-12-27T23:31:00Z,YOU,CLEAR Secure,34,3,7,9
+2026-12-27T23:31:00Z,CD,Chindata,35,3,1,9
+2026-12-27T23:31:00Z,NBIS,Nebius Group,36,3,1,6
+2026-12-27T23:31:00Z,SBET,Sharplink,37,3,,4
+2026-12-27T23:31:00Z,AAPL,Apple,38,2,1,41
+2026-12-27T23:31:00Z,NFLX,Netflix,39,2,1,7
+2026-12-27T23:31:00Z,GL,Globe Life,40,2,1,4
+2026-12-27T23:31:00Z,NOW,ServiceNow,41,2,1,9
+2026-12-27T23:31:00Z,WH,Wyndham Hotels &amp; Resorts,42,2,1,9
+2026-12-27T23:31:00Z,JACK,Jack in the Box,43,2,,7
+2026-12-27T23:31:00Z,EDIT,Editas Medicine,44,2,1,5
+2026-12-27T23:31:00Z,SF,Stifel,45,2,1,11
+2026-12-27T23:31:00Z,ET,Energy Transfer Partners,46,2,2,5
+2026-12-27T23:31:00Z,AA,Alcoa,47,2,1,5
+2026-12-27T23:31:00Z,TQQQ,ProShares Trust - ProShares UltraPro QQQ,48,2,1,2
+2026-12-27T23:31:00Z,PUMP,ProPetro,49,2,,5
+2026-12-27T23:31:00Z,FCF,First Commonwealth Financial Corp,50,2,1,3
+2026-12-27T23:31:00Z,CIA,Citizens Inc,51,2,1,6
+2026-12-27T23:31:00Z,ASTS,AST SpaceMobile,52,2,1,3
+2026-12-27T23:31:00Z,IREN,Iris Energy,53,2,1,0
+2026-12-27T23:31:00Z,PR,Permian Resources,54,2,3,11
+2026-12-27T23:31:00Z,RR,Richtech Robotics,55,2,5,3
+2026-12-27T23:31:00Z,RDDT,Reddit,56,2,1,5
+2026-12-27T23:31:00Z,MSFT,Microsoft,57,1,1,4
+2026-12-27T23:31:00Z,AMZN,Amazon,58,1,2,2
+2026-12-27T23:31:00Z,JNJ,Johnson & Johnson,59,1,,3
+2026-12-27T23:31:00Z,WMT,Walmart,60,1,1,1
+2026-12-27T23:31:00Z,MA,Mastercard,61,1,1,1
+2026-12-27T23:31:00Z,PG,Procter & Gamble,62,1,1,1
+2026-12-27T23:31:00Z,BAC,Bank of America,63,1,2,3
+2026-12-27T23:31:00Z,KO,Coca-Cola,64,1,,4
+2026-12-27T23:31:00Z,DIS,Walt Disney,65,1,1,2
+2026-12-27T23:31:00Z,CSCO,Cisco,66,1,1,1
+2026-12-27T23:31:00Z,BA,Boeing,67,1,1,3
+2026-12-27T23:31:00Z,ORCL,Oracle,68,1,1,1
+2026-12-27T23:31:00Z,SAP,SAP,69,1,1,3
+2026-12-27T23:31:00Z,MCD,McDonald,70,1,1,1
+2026-12-27T23:31:00Z,NVO,Novo Nordisk,71,1,1,1
+2026-12-27T23:31:00Z,COST,Costco,72,1,1,1
+2026-12-27T23:31:00Z,PYPL,PayPal,73,1,1,2
+2026-12-27T23:31:00Z,LLY,Eli Lilly,74,1,1,4
+2026-12-27T23:31:00Z,IBM,IBM,75,1,5,3
+2026-12-27T23:31:00Z,LMT,Lockheed Martin,76,1,1,1
+2026-12-27T23:31:00Z,RY,Royal Bank Of Canada,77,1,1,1
+2026-12-27T23:31:00Z,AMT,American Tower,78,1,1,2
+2026-12-27T23:31:00Z,ALL,Allstate,79,1,3,7
+2026-12-27T23:31:00Z,MO,Altria Group,80,1,2,3
+2026-12-27T23:31:00Z,AWK,American Water Works,81,1,1,2
+2026-12-27T23:31:00Z,ADM,Archer Daniels Midland,82,1,,1
+2026-12-27T23:31:00Z,ANET,Arista Networks,83,1,1,1
+2026-12-27T23:31:00Z,ADSK,Autodesk,84,1,,7
+2026-12-27T23:31:00Z,BKNG,Booking.com,85,1,1,1
+2026-12-27T23:31:00Z,CAT,Caterpillar,86,1,,-5
+2026-12-27T23:31:00Z,CBOE,Cboe,87,1,1,1
+2026-12-27T23:31:00Z,CNC,Centene,88,1,1,-1
+2026-12-27T23:31:00Z,CI,Cigna,89,1,1,2
+2026-12-27T23:31:00Z,CME,CME Group,90,1,5,1
+2026-12-27T23:31:00Z,ED,Consolidated Edison,91,1,1,3
+2026-12-27T23:31:00Z,CVS,CVS Health,92,1,1,1
+2026-12-27T23:31:00Z,DHI,D. R. Horton,93,1,1,2
+2026-12-27T23:31:00Z,DOW,Dow,94,1,,2
+2026-12-27T23:31:00Z,EBAY,eBay,95,1,,1
+2026-12-27T23:31:00Z,ES,Eversource Energy,96,1,3,1
+2026-12-27T23:31:00Z,FOX,Fox Corporation,97,1,1,5
+2026-12-27T23:31:00Z,GD,General Dynamics,98,1,1,3
+2026-12-27T23:31:00Z,GE,General Electric,99,1,1,-7
+2026-12-27T23:31:00Z,GIS,General Mills,100,1,1,1
+2026-12-27T23:31:00Z,GM,General Motors,101,1,1,2
+2026-12-27T23:31:00Z,HAL,Halliburton,102,1,1,2
+2026-12-27T23:31:00Z,HOG,Harley-Davidson,103,1,1,1
+2026-12-27T23:31:00Z,HAS,Hasbro,104,1,1,4
+2026-12-27T23:31:00Z,HPQ,HP,105,1,1,1
+2026-12-27T23:31:00Z,HII,Huntington Ingalls Industries,106,1,1,1
+2026-12-27T23:31:00Z,ICE,Intercontinental Exchange,107,1,4,2
+2026-12-27T23:31:00Z,IP,International Paper,108,1,4,11
+2026-12-27T23:31:00Z,LB,L Brands,109,1,,1
+2026-12-27T23:31:00Z,LW,Lamb Weston,110,1,,1
+2026-12-27T23:31:00Z,MLM,Martin Marietta,111,1,1,1
+2026-12-27T23:31:00Z,MSCI,MSCI,112,1,1,1
+2026-12-27T23:31:00Z,NKE,Nike,113,1,1,1
+2026-12-27T23:31:00Z,PRGO,Perrigo,114,1,1,1
+2026-12-27T23:31:00Z,PWR,Quanta Services,115,1,1,1
+2026-12-27T23:31:00Z,RMD,ResMed,116,1,4,2
+2026-12-27T23:31:00Z,SLB,Schlumberger,117,1,1,2
+2026-12-27T23:31:00Z,SO,Southern Company,118,1,1,2
+2026-12-27T23:31:00Z,UPS,United Parcel Service,119,1,1,5
+2026-12-27T23:31:00Z,URI,United Rentals,120,1,,3
+2026-12-27T23:31:00Z,WU,Western Union,121,1,,2
+2026-12-27T23:31:00Z,XRX,Xerox,122,1,1,2
+2026-12-27T23:31:00Z,JPM,JPMorgan Chase,123,1,1,1
+2026-12-27T23:31:00Z,UNH,UnitedHealth,124,1,1,1
+2026-12-27T23:31:00Z,XOM,Exxon Mobil,125,1,,6
+2026-12-27T23:31:00Z,CRM,Salesforce,126,1,1,1
+2026-12-27T23:31:00Z,HON,Honeywell,127,1,1,1
+2026-12-27T23:31:00Z,MMM,3M,128,1,,0
+2026-12-27T23:31:00Z,CCL,Carnival Cruise Line,129,1,,1
+2026-12-27T23:31:00Z,RE,Everest Re,130,1,1,5
+2026-12-27T23:31:00Z,F,Ford,131,1,1,1
+2026-12-27T23:31:00Z,MS,Morgan Stanley,132,1,1,1
+2026-12-27T23:31:00Z,NWL,Newell Brands,133,1,1,1
+2026-12-27T23:31:00Z,PEG,PSEG,134,1,,1
+2026-12-27T23:31:00Z,STX,Seagate Technology,135,1,,2
+2026-12-27T23:31:00Z,STT,State Street Corporation,136,1,1,1
+2026-12-27T23:31:00Z,USB,U.S. Bancorp,137,1,1,2
+2026-12-27T23:31:00Z,BABA,Alibaba,138,1,1,1
+2026-12-27T23:31:00Z,HSBC,HSBC,139,1,,1
+2026-12-27T23:31:00Z,ASML,ASML,140,1,3,1
+2026-12-27T23:31:00Z,TD,Toronto Dominion Bank,141,1,1,1
+2026-12-27T23:31:00Z,WEN,Wendy’s Company,142,1,1,2
+2026-12-27T23:31:00Z,VC,Visteon,143,1,1,7
+2026-12-27T23:31:00Z,UMBF,UMB Financial,144,1,1,1
+2026-12-27T23:31:00Z,REAL,The RealReal,145,1,1,3
+2026-12-27T23:31:00Z,GT,Goodyear,146,1,,1
+2026-12-27T23:31:00Z,TER,Teradyne,147,1,1,0
+2026-12-27T23:31:00Z,TH,Target Hospitality,148,1,1,4
+2026-12-27T23:31:00Z,SMCI,Supermicro,149,1,1,4
+2026-12-27T23:31:00Z,PS,Pluralsight,150,1,1,1
+2026-12-27T23:31:00Z,ON,ON Semiconductor,151,1,1,15
+2026-12-27T23:31:00Z,NICE,NICE,152,1,1,2
+2026-12-27T23:31:00Z,MELI,MercadoLibre,153,1,,2
+2026-12-27T23:31:00Z,MRVL,Marvell Technology Group,154,1,1,1
+2026-12-27T23:31:00Z,LSCC,Lattice Semiconductor,155,1,,1
+2026-12-27T23:31:00Z,KC,Kingsoft Cloud,156,1,1,1
+2026-12-27T23:31:00Z,IQ,iQIYI,157,1,1,3
+2026-12-27T23:31:00Z,CELH,Celsius Holdings,158,1,,1
+2026-12-27T23:31:00Z,BBBY,Bed Bath &amp; Beyond,159,1,1,3
+2026-12-27T23:31:00Z,AMKR,Amkor Technology,160,1,1,1
+2026-12-27T23:31:00Z,AIM,AIM ImmunoTech,161,1,,1
+2026-12-27T23:31:00Z,SIM,Grupo Simec,162,1,1,1
+2026-12-27T23:31:00Z,SPCE,Virgin Galactic,163,1,,1
+2026-12-27T23:31:00Z,VRT,Vertiv Holdings,164,1,1,1
+2026-12-27T23:31:00Z,BC,Brunswick Corporation,165,1,1,10
+2026-12-27T23:31:00Z,CC,Chemours,166,1,1,1
+2026-12-27T23:31:00Z,DELL,Dell,167,1,1,1
+2026-12-27T23:31:00Z,HE,Hawaiian Electric Industries,168,1,1,1
+2026-12-27T23:31:00Z,HR,Healthcare Realty,169,1,1,3
+2026-12-27T23:31:00Z,MMS,Maximus,170,1,,1
+2026-12-27T23:31:00Z,NYT,New York Times,171,1,1,2
+2026-12-27T23:31:00Z,PII,Polaris,172,1,1,1
+2026-12-27T23:31:00Z,TS,Tenaris,173,1,,19
+2026-12-27T23:31:00Z,TTI,Tetra Technologies,174,1,,1
+2026-12-27T23:31:00Z,UBS,UBS,175,1,,1
+2026-12-27T23:31:00Z,TRI,Thomson Reuters,176,1,1,1
+2026-12-27T23:31:00Z,BMO,Bank of Montreal,177,1,,1
+2026-12-27T23:31:00Z,IBKR,Interactive Brokers,178,1,2,3
+2026-12-27T23:31:00Z,CRWD,CrowdStrike,179,1,2,1
+2026-12-27T23:31:00Z,CLSK,CleanSpark,180,1,1,0
+2026-12-27T23:31:00Z,TECH,Bio-Techne,181,1,1,1
+2026-12-27T23:31:00Z,BYND,Beyond Meat,182,1,,2
+2026-12-27T23:31:00Z,CAR,Avis Budget Group,183,1,,1
+2026-12-27T23:31:00Z,UUUU,Energy Fuels,184,1,,1
+2026-12-27T23:31:00Z,UI,Ubiquiti,185,1,1,3
+2026-12-27T23:31:00Z,UBER,Uber,186,1,1,-3
+2026-12-27T23:31:00Z,TWO,Two Harbors Investment,187,1,1,1
+2026-12-27T23:31:00Z,TU,Telus,188,1,1,1
+2026-12-27T23:31:00Z,SNAP,Snap,189,1,,1
+2026-12-27T23:31:00Z,SSTK,Shutterstock,190,1,,3
+2026-12-27T23:31:00Z,SHOP,Shopify,191,1,1,2
+2026-12-27T23:31:00Z,SERV,ServiceMaster,192,1,,0
+2026-12-27T23:31:00Z,SOL,ReneSola,193,1,1,2
+2026-12-27T23:31:00Z,RBC,Regal Beloit,194,1,,1
+2026-12-27T23:31:00Z,RTX,Raytheon Technologies,195,1,1,0
+2026-12-27T23:31:00Z,OR,Osisko Gold Royalties,196,1,1,4
+2026-12-27T23:31:00Z,OIS,Oil States International,197,1,1,1
+2026-12-27T23:31:00Z,OI,O-I Glass,198,1,1,2
+2026-12-27T23:31:00Z,NOK,Nokia,199,1,1,2
+2026-12-27T23:31:00Z,MSM,MSC Industrial Direct,200,1,,1
+2026-12-27T23:31:00Z,LEVI,Levi Strauss,201,1,1,5
+2026-12-27T23:31:00Z,ITT,ITT,202,1,,1
+2026-12-27T23:31:00Z,IHG,InterContinental Hotels Group,203,1,1,1
+2026-12-27T23:31:00Z,HBM,Hudbay Minerals,204,1,1,2
+2026-12-27T23:31:00Z,RACE,Ferrari,205,1,,1
+2026-12-27T23:31:00Z,DS,Drive Shack,206,1,1,106
+2026-12-27T23:31:00Z,DEI,Douglas Emmett,207,1,1,6
+2026-12-27T23:31:00Z,CPA,Copa Holdings,208,1,1,2
+2026-12-27T23:31:00Z,NET,Cloudflare,209,1,1,1
+2026-12-27T23:31:00Z,FUN,Cedar Fair,210,1,,1
+2026-12-27T23:31:00Z,CVNA,Carvana,211,1,1,1
+2026-12-27T23:31:00Z,CCJ,Cameco,212,1,,1
+2026-12-27T23:31:00Z,BFAM,Bright Horizons,213,1,1,1
+2026-12-27T23:31:00Z,BYD,Boyd Gaming,214,1,1,1
+2026-12-27T23:31:00Z,BE,Bloom Energy,215,1,3,0
+2026-12-27T23:31:00Z,BB,BlackBerry,216,1,1,3
+2026-12-27T23:31:00Z,BJ,BJ's Wholesale Club,217,1,4,1
+2026-12-27T23:31:00Z,BILL,Bill.com,218,1,,12
+2026-12-27T23:31:00Z,BDC,Belden,219,1,1,1
+2026-12-27T23:31:00Z,GOLD,Barrick Gold,220,1,1,1
+2026-12-27T23:31:00Z,ACA,Arcosa,221,1,1,1
+2026-12-27T23:31:00Z,ATR,AptarGroup,222,1,1,0
+2026-12-27T23:31:00Z,AM,Antero Midstream,223,1,1,4
+2026-12-27T23:31:00Z,COLD,Americold,224,1,,2
+2026-12-27T23:31:00Z,AEM,Agnico Eagle Mines,225,1,1,1
+2026-12-27T23:31:00Z,JD,Jingdong Mall,226,1,3,3
+2026-12-27T23:31:00Z,III,Information Services Group,227,1,,1
+2026-12-27T23:31:00Z,PLTR,Palantir,228,1,4,464
+2026-12-27T23:31:00Z,LI,Li Auto,229,1,,0
+2026-12-27T23:31:00Z,QTUM,ETF Series Solutions Trust - Defiance Quantum ETF,230,1,,1
+2026-12-27T23:31:00Z,XLE,SSgA Active Trust - SSgA Energy Select Sector SPDR,231,1,1,1
+2026-12-27T23:31:00Z,VIXY,ProShares Trust - ProShares VIX Short-Term Futures ETF,232,1,,1
+2026-12-27T23:31:00Z,PPA,Invesco Capital Management LLC - Invesco Aerospace & Defense ETF,233,1,1,60
+2026-12-27T23:31:00Z,VTV,"Vanguard Group, Inc. - Vanguard Value ETF",234,1,,1
+2026-12-27T23:31:00Z,FNDX,Schwab Strategic Trust - CSIM Schwab Fundamental U.S. Large Company In,235,1,1,2
+2026-12-27T23:31:00Z,USO,United States Commodity Funds LLC - United States Oil Fund,236,1,1,4
+2026-12-27T23:31:00Z,DRIP,Direxion Shares ETF Trust - Direxion Daily S&P Oil & Gas Exp. & Prod.,237,1,3,1
+2026-12-27T23:31:00Z,FNDF,Schwab Strategic Trust - CSIM Schwab Fundamental International Large C,238,1,1,2
+2026-12-27T23:31:00Z,ARKG,ARK Investment Management LLC - ARK Genomic Revolution ETF,239,1,1,1
+2026-12-27T23:31:00Z,VO,"Vanguard Group, Inc. - Vanguard Mid-Cap ETF",240,1,1,0
+2026-12-27T23:31:00Z,UAE,BlackRock Institutional Trust Company N.A. - iShares MSCI UAE ETF,241,1,,0
+2026-12-27T23:31:00Z,VRP,Invesco Capital Management LLC - Invesco Variable Rate Preferred ETF,242,1,1,1
+2026-12-27T23:31:00Z,WANT,Direxion Shares ETF Trust - Direxion Daily Consumer Discretionary Bull,243,1,1,0
+2026-12-27T23:31:00Z,IAU,BlackRock Institutional Trust Company N.A. - BTC iShares Gold Trust,244,1,1,1
+2026-12-27T23:31:00Z,JUST,Goldman Sachs ETF Trust - Goldman Sachs Just Us Large Cap Equity ETF,245,1,2,1
+2026-12-27T23:31:00Z,RTH,VanEck Vectors ETF Trust - VanEck Vectors Retail ETF,246,1,1,41
+2026-12-27T23:31:00Z,SCHB,Schwab Strategic Trust - CSIM Schwab U.S. Broad Market ETF,247,1,1,3
+2026-12-27T23:31:00Z,PBS,Invesco Capital Management LLC - Invesco Dynamic Media ETF,248,1,,1
+2026-12-27T23:31:00Z,DSI,BlackRock Institutional Trust Company N.A. - BTC iShares MSCI KLD 400,249,1,1,125
+2026-12-27T23:31:00Z,SMH,VanEck Vectors ETF Trust - VanEck Vectors Semiconductor ETF,250,1,1,4
+2026-12-27T23:31:00Z,SIL,Global X Funds - Global X Silver Miners ETF,251,1,1,10
+2026-12-27T23:31:00Z,QYLD,Global X Funds - Global X NASDAQ 100 Covered Call ETF,252,1,1,0
+2026-12-27T23:31:00Z,QLD,ProShares Trust - ProShares Ultra QQQ,253,1,1,1
+2026-12-27T23:31:00Z,XLK,SSgA Active Trust - SSgA Technology Select Sector SPDR,254,1,1,3
+2026-12-27T23:31:00Z,SOXX,BlackRock Institutional Trust Company N.A. - BTC iShares PHLX Semicond,255,1,1,1
+2026-12-27T23:31:00Z,AFK,VanEck Vectors ETF Trust - VanEck Vectors Africa Index ETF,256,1,,3
+2026-12-27T23:31:00Z,VXUS,"Vanguard Group, Inc. - Vanguard Total International Stock ETF",257,1,1,1
+2026-12-27T23:31:00Z,AVDV,American Century ETF Trust - Avantis International Small Cap Value ETF,258,1,2,2
+2026-12-27T23:31:00Z,IG,Principal Exchange-Traded Funds - Principal Investment Grade Corporate,259,1,1,1
+2026-12-27T23:31:00Z,VIS,"Vanguard Group, Inc. - Vanguard Industrials ETF",260,1,1,12
+2026-12-27T23:31:00Z,GAA,Cambria Investment Management LP - Cambria Global Asset Allocation ETF,261,1,2,1
+2026-12-27T23:31:00Z,VGSH,"Vanguard Group, Inc. - Vanguard Short-Term Treasury ETF",262,1,,2
+2026-12-27T23:31:00Z,EDC,Direxion Shares ETF Trust - Direxion Daily Emerging Markets Bull 3X Sh,263,1,1,-2
+2026-12-27T23:31:00Z,GLD,SSgA SPDR Gold Shares,264,1,4,1
+2026-12-27T23:31:00Z,XLF,SSgA Active Trust - SSgA Financial Select Sector SPDR,265,1,1,2
+2026-12-27T23:31:00Z,ESG,FlexShares Trust - FlexShares STOXX US ESG Impact Index Fund,266,1,1,2
+2026-12-27T23:31:00Z,PIN,Invesco Capital Management LLC - Invesco India ETF,267,1,,2
+2026-12-27T23:31:00Z,CFA,Victory Portfolios II - VictoryShares US 500 Volatility Wtd ETF,268,1,1,1
+2026-12-27T23:31:00Z,SSO,ProShares Trust - ProShares Ultra S&P500,269,1,,2
+2026-12-27T23:31:00Z,TIP,BlackRock Institutional Trust Company N.A. - BTC iShares TIPS Bond ETF,270,1,1,2
+2026-12-27T23:31:00Z,SMB,VanEck Vectors ETF Trust - VanEck Vectors Short Muni ETF,271,1,1,1
+2026-12-27T23:31:00Z,KWEB,Krane Shares Trust - KraneShares CSI China Internet ETF,272,1,1,1
+2026-12-27T23:31:00Z,DAX,Global X Funds - Global X DAX Germany ETF,273,1,,3
+2026-12-27T23:31:00Z,VFMO,"Vanguard Group, Inc. - Vanguard U.S. Momentum Factor ETF",274,1,1,2
+2026-12-27T23:31:00Z,TLT,BlackRock Institutional Trust Company N.A. - BTC iShares 20+ Year Trea,275,1,1,1
+2026-12-27T23:31:00Z,SHE,SPDR Series Trust - SPDR SSGA Gender Diversity Index ETF,276,1,1,1
+2026-12-27T23:31:00Z,XBI,SPDR Series Trust - SSgA SPDR Biotech,277,1,,1
+2026-12-27T23:31:00Z,DFEN,Direxion Shares ETF Trust - Direxion Daily Aerospace & Defense Bull 3X,278,1,1,1
+2026-12-27T23:31:00Z,FTEC,Fidelity Covington Trust - Fidelity MSCI Information Technology Index,279,1,1,125
+2026-12-27T23:31:00Z,XT,BlackRock Institutional Trust Company N.A. - BTC iShares Exponential T,280,1,1,19
+2026-12-27T23:31:00Z,SPXL,Direxion Shares ETF Trust - Direxion Daily S&P 500 Bull 3X Shares,281,1,,2
+2026-12-27T23:31:00Z,PSI,Invesco Capital Management LLC - Invesco Dynamic Semiconductors ETF,282,1,,1
+2026-12-27T23:31:00Z,DOL,WisdomTree Trust - WisdomTree International LargeCap Dividend Index,283,1,1,1
+2026-12-27T23:31:00Z,MOAT,VanEck Vectors ETF Trust - VanEck Vectors Morningstar Wide Moat ETF,284,1,1,9
+2026-12-27T23:31:00Z,URA,Global X Funds - Global X Uranium ETF,285,1,1,-2
+2026-12-27T23:31:00Z,SCHG,Schwab Strategic Trust - CSIM Schwab U.S. Large-Cap Growth ETF,286,1,1,125
+2026-12-27T23:31:00Z,IDMO,Invesco Capital Management LLC - Invesco S&P International Developed M,287,1,1,2
+2026-12-27T23:31:00Z,XLI,SSgA Active Trust - SSgA Industrial Select Sector SPDR,288,1,1,1
+2026-12-27T23:31:00Z,PRNT,ARK Investment Management LLC - ARK 3D Printing ETF,289,1,1,1
+2026-12-27T23:31:00Z,DON,WisdomTree Trust - WisdomTree U.S. MidCap Dividend Fund,290,1,1,5
+2026-12-27T23:31:00Z,PST,Invesco Capital Management LLC - PowerShares UltraShort Lehman 7-10 +,291,1,1,1
+2026-12-27T23:31:00Z,FCPI,Fidelity Covington Trust - Fidelity Stocks for Inflation ETF,292,1,1,125
+2026-12-27T23:31:00Z,AVUV,American Century ETF Trust - Avantis U.S. Small Cap Value ETF,293,1,3,2
+2026-12-27T23:31:00Z,VIG,"Vanguard Group, Inc. - Vanguard Dividend Appreciation FTF",294,1,1,1
+2026-12-27T23:31:00Z,GTO,Invesco Capital Management LLC - Invesco Total Return Bond ETF,295,1,1,1
+2026-12-27T23:31:00Z,AAA,Listed Funds Trust - AAF First Priority CLO Bond ETF,296,1,1,4
+2026-12-27T23:31:00Z,PFFR,ETFis Series Trust I - Etfis InfraCap REIT Preferred ETF,297,1,1,1
+2026-12-27T23:31:00Z,IBB,BlackRock Institutional Trust Company N.A. - BTC iShares Nasdaq Biotec,298,1,,1
+2026-12-27T23:31:00Z,EEMO,Invesco Capital Management LLC - Invesco S&P Emerging Markets Momentum,299,1,1,2
+2026-12-27T23:31:00Z,DIVO,Amplify ETF Trust - Amplify CPW Enhanced Dividend Income ETF,300,1,1,125
+2026-12-27T23:31:00Z,MGC,"Vanguard Group, Inc. - Vanguard Mega Cap 300 Index ETF",301,1,1,3
+2026-12-27T23:31:00Z,PEJ,Invesco Capital Management LLC - Invesco Dynamic Leisure and Entertain,302,1,1,6
+2026-12-27T23:31:00Z,RSP,Invesco Capital Management LLC - Invesco S&P 500 Equal Weight ETF,303,1,1,4
+2026-12-27T23:31:00Z,BIS,ProShares Trust - ProShares UltraShort Nasdaq Biotechnology,304,1,1,1
+2026-12-27T23:31:00Z,DTN,WisdomTree Trust - WisdomTree U.S. Dividend Ex-Financials Fund,305,1,1,2
+2026-12-27T23:31:00Z,FV,First Trust Exchange-Traded Fund III - First Trust Dorsey Wright Focus,306,1,1,1
+2026-12-27T23:31:00Z,DBMF,Manager Directed Portfolios - iM DBi Managed Futures Strategy ETF,307,1,1,0
+2026-12-27T23:31:00Z,VGT,"Vanguard Group, Inc. - Vanguard Information Technology ETF",308,1,1,-5
+2026-12-27T23:31:00Z,OVL,Listed Funds Trust - Overlay Shares Large Cap Equity ETF,309,1,1,1
+2026-12-27T23:31:00Z,SQQQ,ProShares Trust - ProShares UltraPro Short QQQ,310,1,1,6
+2026-12-27T23:31:00Z,SOXS,Direxion Shares ETF Trust - Direxion Daily Semiconductor Bear 3X Share,311,1,,2
+2026-12-27T23:31:00Z,SPMO,Invesco Capital Management LLC - Invesco S&P 500 Momentum ETF,312,1,2,4
+2026-12-27T23:31:00Z,GOAT,VanEck Vectors ETF Trust - VanEck Vectors Morningstar Global Wide Moat,313,1,1,1
+2026-12-27T23:31:00Z,SPHD,Invesco Capital Management LLC - Invesco S&P 500 High Dividend Low Vol,314,1,1,27
+2026-12-27T23:31:00Z,VB,"Vanguard Group, Inc. - Vanguard Small Cap ETF",315,1,1,0
+2026-12-27T23:31:00Z,ARKK,ARK Investment Management LLC - ARK Innovation ETF,316,1,1,125
+2026-12-27T23:31:00Z,FNDE,Schwab Strategic Trust - CSIM Schwab Fundamental Emerging Markets Larg,317,1,1,2
+2026-12-27T23:31:00Z,VOOG,"Vanguard Group, Inc. - Vanguard S&P 500 Growth ETF",318,1,,1
+2026-12-27T23:31:00Z,COM,Direxion Shares ETF Trust - Direxion Auspice Broad Commodity Strategy,319,1,1,1
+2026-12-27T23:31:00Z,BAB,Invesco Capital Management LLC - Invesco Taxable Municipal Bond ETF,320,1,1,1
+2026-12-27T23:31:00Z,CQQQ,Invesco Capital Management LLC - Invesco China Technology ETF,321,1,,0
+2026-12-27T23:31:00Z,IBTJ,iShares Trust - iShares iBonds Dec 2029 Term Treasury ETF,322,1,,1
+2026-12-27T23:31:00Z,ITA,BlackRock Institutional Trust Company N.A. - BTC iShares U.S. Aerospac,323,1,1,9
+2026-12-27T23:31:00Z,CIBR,First Trust Exchange-Traded Fund III - First Trust NASDAQ Cybersecurit,324,1,,1
+2026-12-27T23:31:00Z,SHLD,Victory Portfolios II - VictoryShares Protect America ETF,325,1,1,1
+2026-12-27T23:31:00Z,JEPI,J.P. Morgan Exchange-Traded Fund Trust - JPMorgan Equity Premium Incom,326,1,1,-2
+2026-12-27T23:31:00Z,QQQM,Invesco Exchange-Traded Fund Trust II - Invesco NASDAQ 100 ETF,327,1,1,3
+2026-12-27T23:31:00Z,JAAA,Janus Capital Management LLC - Janus Henderson AAA CLO ETF,328,1,1,1
+2026-12-27T23:31:00Z,NE,Noble Corporation,329,1,,1
+2026-12-27T23:31:00Z,HP,Helmerich &amp; Payne,330,1,4,69
+2026-12-27T23:31:00Z,TLRY,Tilray,331,1,1,12
+2026-12-27T23:31:00Z,LOVE,LoveSac,332,1,1,1
+2026-12-27T23:31:00Z,CASH,Meta Financial Group,333,1,1,1
+2026-12-27T23:31:00Z,EVER,EverQuote,334,1,,2
+2026-12-27T23:31:00Z,MFA,MFA Financial,335,1,,7
+2026-12-27T23:31:00Z,FI,Frank's International,336,1,,7
+2026-12-27T23:31:00Z,AR,Antero Resources,337,1,1,1
+2026-12-27T23:31:00Z,LMND,Lemonade,338,1,1,1
+2026-12-27T23:31:00Z,AMC,AMC Entertainment,339,1,1,1
+2026-12-27T23:31:00Z,TRC,Tejon Ranch,340,1,1,2
+2026-12-27T23:31:00Z,HY,Hyster-Yale Materials Handling,341,1,1,25
+2026-12-27T23:31:00Z,COIN,Coinbase,342,1,,1
+2026-12-27T23:31:00Z,RBLX,Roblox,343,1,1,1
+2026-12-27T23:31:00Z,KW,Kennedy Wilson,344,1,,-1
+2026-12-27T23:31:00Z,HIMX,Himax,345,1,1,1
+2026-12-27T23:31:00Z,HOOD,Robinhood,346,1,1,2
+2026-12-27T23:31:00Z,S,SentinelOne,347,1,,1
+2026-12-27T23:31:00Z,PATH,UiPath,348,1,1,1
+2026-12-27T23:31:00Z,AUD,Audacy,349,1,1,1
+2026-12-27T23:31:00Z,CAN,Canaan,350,1,1,2
+2026-12-27T23:31:00Z,CCO,Clear Channel Outdoor,351,1,,1
+2026-12-27T23:31:00Z,FOR,Forestar Group,352,1,,2
+2026-12-27T23:31:00Z,FRO,Frontline,353,1,1,2
+2026-12-27T23:31:00Z,NXE,NexGen Energy,354,1,1,1
+2026-12-27T23:31:00Z,UP,Wheels Up,355,1,,3
+2026-12-27T23:31:00Z,GENI,Genius Sports,356,1,,1
+2026-12-27T23:31:00Z,STEM,stem,357,1,1,2
+2026-12-27T23:31:00Z,OUST,Ouster,358,1,,1
+2026-12-27T23:31:00Z,LAW,CS Disco,359,1,,3
+2026-12-27T23:31:00Z,SWBI,Smith &amp; Wesson,360,1,,18
+2026-12-27T23:31:00Z,SLI,Standard Lithium,361,1,,1
+2026-12-27T23:31:00Z,BROS,Dutch Bros,362,1,,1
+2026-12-27T23:31:00Z,DHT,DHT Holdings,363,1,1,2
+2026-12-27T23:31:00Z,HOPE,Hope Bancorp,364,1,,6
+2026-12-27T23:31:00Z,MP,MP Materials,365,1,,0
+2026-12-27T23:31:00Z,ANY,Sphere 3D,366,1,,1
+2026-12-27T23:31:00Z,ONON,On Holding,367,1,,1
+2026-12-27T23:31:00Z,APP,AppLovin,368,1,,2
+2026-12-27T23:31:00Z,DNA,Ginkgo Bioworks,369,1,1,2
+2026-12-27T23:31:00Z,TLSA,Tiziana Life Sciences,370,1,1,-4
+2026-12-27T23:31:00Z,NAUT,Nautilus Biotechnology,371,1,,1
+2026-12-27T23:31:00Z,RKLB,Rocket Lab USA,372,1,1,2
+2026-12-27T23:31:00Z,ACHR,Archer Aviation,373,1,,2
+2026-12-27T23:31:00Z,IONQ,IonQ,374,1,1,1
+2026-12-27T23:31:00Z,RIVN,Rivian,375,1,1,1
+2026-12-27T23:31:00Z,OG,Onion Global,376,1,4,3
+2026-12-27T23:31:00Z,CO,Global Cord Blood,377,1,1,3
+2026-12-27T23:31:00Z,ZIP,ZipRecruiter,378,1,,1
+2026-12-27T23:31:00Z,PRAX,Praxis Precision Medicines,379,1,,1
+2026-12-27T23:31:00Z,NU,Nu Holdings,380,1,,1
+2026-12-27T23:31:00Z,VTOL,Bristow Group,381,1,,0
+2026-12-27T23:31:00Z,TIL,Instil Bio,382,1,1,3
+2026-12-27T23:31:00Z,CRDO,Credo Technology,383,1,,5
+2026-12-27T23:31:00Z,WULF,TeraWulf,384,1,1,1
+2026-12-27T23:31:00Z,FA,First Advantage,385,1,1,2
+2026-12-27T23:31:00Z,KD,Kyndryl,386,1,1,23
+2026-12-27T23:31:00Z,BWB,Bridgewater Bancshares,387,1,,1
+2026-12-27T23:31:00Z,ARR,ARMOUR Residential REIT,388,1,1,1
+2026-12-27T23:31:00Z,DK,Delek US,389,1,1,6
+2026-12-27T23:31:00Z,GIC,Global Industrial Company,390,1,1,1
+2026-12-27T23:31:00Z,PL,Planet Labs,391,1,1,2
+2026-12-27T23:31:00Z,AKA,a.k.a. Brands,392,1,1,1
+2026-12-27T23:31:00Z,AUR,Aurora Innovation,393,1,1,1
+2026-12-27T23:31:00Z,VXX,iPath S&amp;P 500 VIX Short-Term Futures,394,1,1,6
+2026-12-27T23:31:00Z,NN,NextNav,395,1,,-1
+2026-12-27T23:31:00Z,TROO,Troops,396,1,,1
+2026-12-27T23:31:00Z,NL,NL Industries,397,1,,1
+2026-12-27T23:31:00Z,GLP,Global Partners LP,398,1,1,4
+2026-12-27T23:31:00Z,HKD,AMTD Digital,399,1,,1
+2026-12-27T23:31:00Z,HGTY,Hagerty,400,1,1,2
+2026-12-27T23:31:00Z,EOSE,Eos Energy Enterprises,401,1,1,2
+2026-12-27T23:31:00Z,DRTS,Alpha Tau Medical,402,1,1,1
+2026-12-27T23:31:00Z,SMR,NuScale Power,403,1,1,1
+2026-12-27T23:31:00Z,API,Agora.io,404,1,5,1
+2026-12-27T23:31:00Z,OZ,Belpointe OZ,405,1,,1
+2026-12-27T23:31:00Z,QBTS,D-Wave Quantum,406,1,1,1
+2026-12-27T23:31:00Z,TMC,TMC the metals company,407,1,1,8
+2026-12-27T23:31:00Z,DC,Dakota Gold,408,1,2,25
+2026-12-27T23:31:00Z,OPT,Opthea,409,1,1,1
+2026-12-27T23:31:00Z,BY,Byline Bancorp,410,1,1,0
+2026-12-27T23:31:00Z,ASST,Asset Entities,411,1,3,2
+2026-12-27T23:31:00Z,IRON,Disc Medicine,412,1,1,1
+2026-12-27T23:31:00Z,UTI,Universal Technical Institute,413,1,,2
+2026-12-27T23:31:00Z,CAVA,CAVA Group,414,1,1,1
+2026-12-27T23:31:00Z,ATS,ATS Automation,415,1,1,2
+2026-12-27T23:31:00Z,MEDS,TRxADE HEALTH,416,1,,3
+2026-12-27T23:31:00Z,AUID,authID,417,1,,3
+2026-12-27T23:31:00Z,MRAM,Everspin Technologies,418,1,,1
+2026-12-27T23:31:00Z,MAMA,Mama's Creations,419,1,,1
+2026-12-27T23:31:00Z,ONDS,Ondas Holdings,420,1,1,1
+2026-12-27T23:31:00Z,PCB,PCB Bancorp,421,1,1,10
+2026-12-27T23:31:00Z,NB,NioCorp Developments,422,1,,3
+2026-12-27T23:31:00Z,LINK,Interlink Electronics,423,1,1,1
+2026-12-27T23:31:00Z,ARM,Arm Holdings,424,1,1,1
+2026-12-27T23:31:00Z,MSS,Maison Solutions,425,1,,1
+2026-12-27T23:31:00Z,ABAT,American Battery Technology Company,426,1,,1
+2026-12-27T23:31:00Z,JL,J-Long Group,427,1,,1
+2026-12-27T23:31:00Z,FBLG,FibroBiologics,428,1,,3
+2026-12-27T23:31:00Z,AS,Amer Sports,429,1,,1
+2026-12-27T23:31:00Z,DAY,Dayforce,430,1,1,2
+2026-12-27T23:31:00Z,LOT,Lotus Technology,431,1,1,5
+2026-12-27T23:31:00Z,DJT,Trump Media &amp; Technology Group,432,1,2,1
+2026-12-27T23:31:00Z,MMA,Alta Global Group,433,1,1,1
+2026-12-27T23:31:00Z,PAL,Proficient Auto Logistics,434,1,,2
+2026-12-27T23:31:00Z,OKLO,Oklo,435,1,1,1
+2026-12-27T23:31:00Z,AAOI,Applied Optoelectronics,436,1,,1
+2026-12-27T23:31:00Z,PROP,Prairie Operating,437,1,1,5
+2026-12-27T23:31:00Z,CUE,Cue Biopharma,438,1,,7
+2026-12-27T23:31:00Z,WAY,Waystar,439,1,1,1
+2026-12-27T23:31:00Z,TEM,Tempus AI,440,1,,1
+2026-12-27T23:31:00Z,BEEM,Beam Global,441,1,,1
+2026-12-27T23:31:00Z,GEV,GE Vernova,442,1,,-5
+2026-12-27T23:31:00Z,LAES,SEALSQ,443,1,1,5
+2026-12-27T23:31:00Z,FNMA,Fannie Mae,444,1,1,3
+2026-12-27T23:31:00Z,LINE,Lineage,445,1,1,4
+2026-12-27T23:31:00Z,GAP,Gap Inc.,446,1,,3
+2026-12-27T23:31:00Z,XYZ,Block,447,1,1,1
+2026-12-27T23:31:00Z,LUCK,Lucky Strike Entertainment,448,1,,1
+2026-12-27T23:31:00Z,CRWV,CoreWeave,449,1,1,2
+2026-12-27T23:31:00Z,FMCC,Freddie Mac,450,1,1,3
+2026-12-27T23:31:00Z,SGI,Somnigroup International,451,1,1,13
+2026-12-27T23:31:00Z,ASIC,Ategrity Specialty Insurance Company,452,1,1,9
+2026-12-27T23:31:00Z,TE,T1 Energy,453,1,,1
+2026-12-27T23:31:00Z,CV,CapsoVision,454,1,1,15
+2026-12-27T23:31:00Z,NTSK,Netskope,455,1,1,1
+2026-12-27T23:31:00Z,BMNR,Bitmine Immersion Technologies,456,1,1,1
+2026-12-27T23:31:00Z,SMA,SmartStop Self Storage REIT,457,1,1,3
+2026-12-27T23:31:00Z,MRP,Millrose Properties,458,1,1,1
+2026-12-27T23:31:00Z,FPS,Forgent Power Solutions,459,1,1,2
+2026-12-27T23:31:00Z,CAST,"FreeCast, Inc.",460,1,1,1
+2026-12-27T23:31:00Z,ALOT,"AstroNova, Inc.",461,1,1,2
+2026-12-27T23:31:00Z,CBRS,Cerebras Systems,462,1,1,1
+2026-12-27T23:31:00Z,FRVO,Fervo Energy Company,463,1,1,1
+2026-12-27T23:31:00Z,QNT,Quantinuum Inc.,464,1,1,1
+2026-12-27T23:31:00Z,MPT,Medical Properties Trust,465,1,1,1
+2026-12-27T23:31:00Z,INFQ,Infleqtion,466,1,1,1
+2026-12-27T23:31:00Z,USAR,USA Rare Earth,467,1,1,1
+2026-12-27T23:31:00Z,IQMX,IQM Quantum Computers,468,1,1,1
+2026-12-27T23:31:00Z,BNY,BNY Mellon (Bank of New York Mellon),469,1,1,1
+2026-12-27T23:31:00Z,IA,Innovative Aerosystems,470,1,1,10
+2026-12-27T23:31:00Z,TP,Ticketplus,471,1,5,1
+2026-12-27T23:31:00Z,PSQL,Pasqal Holding SA,472,1,,1
+2026-12-27T23:31:00Z,NUAI,New Era Energy & Digital,473,1,1,2
+2026-12-27T23:31:00Z,FPH,Five Point Holdings,474,1,,3
