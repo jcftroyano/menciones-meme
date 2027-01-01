@@ -104,3 +104,4 @@
 2027-01-01 21:10:07Z sin fotos de hace 1 h y 2 h: no se evalúan señales
 2027-01-01 22:00:27Z sin fotos de hace 1 h y 2 h: no se evalúan señales
 2027-01-01 22:12:45Z evaluación: 6 señales
+2027-01-01 23:33:30Z sin fotos de hace 1 h y 2 h: no se evalúan señales
