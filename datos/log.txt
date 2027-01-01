@@ -96,3 +96,4 @@
 2026-12-31 13:28:47Z sin fotos de hace 1 h y 2 h: no se evalúan señales
 2026-12-31 14:24:03Z sin fotos de hace 1 h y 2 h: no se evalúan señales
 2026-12-31 22:14:51Z evaluación: 6 señales
+2027-01-01 09:16:59Z sin fotos de hace 1 h y 2 h: no se evalúan señales
